@@ -58,6 +58,7 @@ class GraphState(TypedDict,total=False):
     model_outcome:str
     evidence_count:int
     uncovered_facets:int
+    contextual_work:object
 
 
 def norm(text):
@@ -96,6 +97,9 @@ EXPLICIT_PRICE = re.compile(r"(?<!\w)(?:قیمت|هزینه|تخفیف|گران|
 
 def coverage(request, result):
     """Count uncovered named facets in the actual evidence sent to the model."""
+    if "absa" in result:
+        analysis=result["absa"]
+        return len(analysis["requested_aspects"]),len(analysis["uncovered_aspects"])
     requested = set(result.get("requested_themes", []))
     text = norm(request["query"])
     if VALUE_FRAMING.search(text) and not EXPLICIT_PRICE.search(text):
@@ -107,10 +111,19 @@ def coverage(request, result):
 
 
 def generation_policy(request, result, *, strategy="selective", model_available=None):
-    if result.get("status") != "answered" or not result.get("evidence"):
+    is_contextual=result.get("absa",{}).get("method")=="contextual_target_absa"
+    if not is_contextual and (result.get("status") != "answered" or not result.get("evidence")):
         return False, "missing_or_insufficient_evidence"
     if not request.get("allow_llm", False):
         return False, "offline_by_default"
+    if "absa" in result:
+        from src.absa.service import generation_value
+        go,why=generation_value(result)
+        if not go:return False,why
+        if model_available is None:
+            from phase4_llm.llm_client import is_configured_key
+            model_available=is_configured_key(os.getenv("QBC13_API_KEY"))
+        return (True,why) if model_available else (False,"group_key_unavailable")
     if strategy == "selective":
         text = norm(request["query"])
         facets, missing = coverage(request, result)
@@ -138,8 +151,11 @@ def validate_request(request):
     ids=list(dict.fromkeys([identifier(x) for x in r.get("product_ids",[])]+explicit_product_ids(q)))
     if len(ids)>5:raise ValueError("حداکثر پنج شناسه محصول")
     r.update(query=q.strip(),product_ids=ids,intent=r.get("intent","auto"),
+             review_analysis_mode=r.get("review_analysis_mode","legacy"),
              retrieval_mode=r.get("retrieval_mode","auto"),filters=dict(r.get("filters") or {}),
-             use_cache=bool(r.get("use_cache",True)),allow_llm=bool(r.get("allow_llm",False)))
+             use_cache=bool(r.get("use_cache",True)),allow_llm=r.get("allow_llm") is True)
+    if r["review_analysis_mode"] not in ("absa","contextual","legacy"):
+        raise ValueError("روش تحلیل نظرات ناشناخته است.")
     if r["retrieval_mode"] not in ("auto","bm25","hybrid_char"):
         raise ValueError("روش بازیابی ناشناخته")
     return r
@@ -222,7 +238,8 @@ class Workflow:
         r=state["request"]
         if not r["use_cache"] or r["allow_llm"] or state["route"] not in ("search","qa"):
             return {"cached":False}
-        key=cache_key(r,state["route"])
+        try:key=cache_key(r,state["route"])
+        except (OSError,ValueError,KeyError,RuntimeError):return {"cached":False}
         hit=self.cache.get(key)
         if hit is None:return {"cache_key":key,"cached":False}
         return {"cache_key":key,"cached":True,"result":hit,"llm_policy":"cached_local_result"}
@@ -247,7 +264,26 @@ class Workflow:
         from src.review_qa import retrieve_review_selection
         pid, product, _ = state["resolution"]
         started = perf_counter()
-        selection, failure = retrieve_review_selection(pid, state["request"]["query"], source=Config.CATALOG_PATH,
+        request=state["request"]
+        if request.get("review_analysis_mode") in ("absa","contextual"):
+            from src.dashboard_rag import review_source
+            source=review_source()
+            options={"source":source,"product":product,"product_title":product["title_fa"] if product else None,
+                     "use_cache":request["use_cache"],"started":started}
+            work=None
+            if request["review_analysis_mode"]=="contextual":
+                from src.absa.contextual import try_contextual
+                result,work=try_contextual(pid,request["query"],**options)
+            else:
+                from src.absa.service import try_absa
+                result=try_absa(pid,request["query"],**options)
+            if result is not None:
+                return {"retrieval_seconds":perf_counter()-started,"result":result,
+                        "contextual_work":work,"evidence_count":len(result.get("evidence",[]))}
+            # Keep the same active data source for ABSA's legacy fallback.
+        else:
+            source=Config.CATALOG_PATH
+        selection, failure = retrieve_review_selection(pid, state["request"]["query"], source=source,
                                                        product_title=product["title_fa"] if product else None, started=started)
         info = {"retrieval_seconds": perf_counter()-started}
         if failure is not None:
@@ -259,8 +295,19 @@ class Workflow:
             return {"qa_destination": "finalize"}
         s = state.get("selection")
         r = state["request"]
+        existing=state.get("result",{})
+        if "absa" in existing:
+            facts={**existing,"status":"answered" if existing.get("answer") else "insufficient_evidence"}
+            if not existing.get("answer") and not (existing["absa"].get("contextual",{}).get("remote_candidates")):
+                return {"qa_destination":"qa_insufficient","llm_policy":"missing_or_insufficient_evidence"}
+            go,why=generation_policy(r,facts,strategy=self.generation_strategy,
+                                      model_available=True if self.llm_factory is not None else None)
+            return {"qa_destination":"qa_generate" if go else "qa_extractive","llm_policy":why,
+                    "uncovered_facets":coverage(r,facts)[1]}
         if s is None or s.insufficient:
             return {"qa_destination": "qa_insufficient", "llm_policy": "missing_or_insufficient_evidence"}
+        if r.get("review_analysis_mode") in ("absa","contextual"):
+            return {"qa_destination":"qa_extractive","llm_policy":"simple_question_local_answer_sufficient"}
         facts = {"status": "answered", "evidence": s.evidence, "requested_themes": s.requested_themes,
                  "facet_coverage": s.facet_coverage, "intent": s.intent}
         go, reason = generation_policy(r, facts, strategy=self.generation_strategy,
@@ -274,7 +321,8 @@ class Workflow:
         result = state.get("result")
         if result is None:
             result = build_extractive_review(pid, state["selection"], started=state["qa_started"],
-                                             retrieval_seconds=state["retrieval_seconds"])
+                                             retrieval_seconds=state["retrieval_seconds"],
+                                             include_quotes=state["request"].get("review_analysis_mode")=="legacy")
         return {**result, "product": product, "product_resolution": resolution,
                 "status": "answered" if result.get("answer") is not None else "insufficient_evidence"}
 
@@ -284,6 +332,16 @@ class Workflow:
     def _qa_extractive(self, state):
         return {"result": self._local_qa(state)}
 
+    def _generate_absa(self, state, result, client):
+        if result.get("absa",{}).get("method")=="contextual_target_absa":
+            from phase4_llm.contextual_absa_service import ContextualExtractionService
+            response=ContextualExtractionService(client,use_cache=state["request"]["use_cache"]).extract(state["contextual_work"])
+        else:
+            from phase4_llm.absa_service import ABSASummaryService
+            response=ABSASummaryService(client,use_cache=False).answer(state["request"]["query"],result)
+        result["meta"].update(response["meta"])
+        return {"result":result,"model_response":response}
+
     def _qa_generate(self, state):
         from phase4_llm.llm_client import LLMClient
         from phase4_llm.service import LLMService
@@ -291,6 +349,8 @@ class Workflow:
         meta = result["meta"]
         try:
             client = self.llm_factory() if self.llm_factory else LLMClient(max_retries=1, max_tokens=350)
+            if "absa" in result:
+                return self._generate_absa(state,result,client)
             response = LLMService(llm=client, require_quotes=True, use_cache=False).answer(
                 state["request"]["query"], result["evidence"])
             m = response["meta"]
@@ -308,6 +368,24 @@ class Workflow:
         result = {**state["result"], "meta": dict(state["result"]["meta"])}
         outcome = state.get("model_outcome")
         response = state.get("model_response")
+        if "absa" in result:
+            if outcome is None:
+                try:
+                    if result["absa"].get("method")=="contextual_target_absa":
+                        from src.absa.contextual import apply_contextual_plan
+                        rebuilt=apply_contextual_plan(state["contextual_work"],response["plan"])
+                        fresh_meta=dict(rebuilt["meta"])
+                        rebuilt["meta"]={**result["meta"],**{k:fresh_meta[k] for k in ("generation_mode","citation_check","analysis_method","absa_version","contextual_model") if k in fresh_meta}}
+                        rebuilt.update(product=result.get("product"),product_resolution=result.get("product_resolution"),
+                                       status="answered" if rebuilt.get("answer") is not None else "insufficient_evidence")
+                        result=rebuilt
+                    else:
+                        from src.absa.service import apply_plan
+                        result=apply_plan(result,response["plan"])
+                    outcome="citations_verified"
+                except (ValueError,KeyError,TypeError,AttributeError):
+                    outcome="model_evidence_validation_failed"
+            return {"result":result,"model_outcome":outcome}
         if outcome is None:
             try:
                 points = _safe_model_points(response, result["evidence"])
@@ -328,6 +406,8 @@ class Workflow:
     def _qa_fallback(self, state):
         result = {**state["result"], "meta": dict(state["result"]["meta"])}
         result["meta"]["fallback_reason"] = state.get("model_outcome", "model_unavailable")
+        if result.get("absa",{}).get("method")=="contextual_target_absa":
+            result["absa"]["contextual"]["remote_status"]="fallback"
         return {"result": result, "model_outcome": state.get("model_outcome", "model_unavailable")}
 
     def _compare(self,state):

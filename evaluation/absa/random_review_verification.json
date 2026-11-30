@@ -1,0 +1,301 @@
+{
+  "version": "1",
+  "note": "Final verification sample: seed 52101, three short body_raw reviews per seven products, length 12–160, disjoint comment IDs from both development and diagnostic datasets. Manual labels assigned before prediction; no tuning on this set. Small sample, not representative of the full catalogue.",
+  "cases": [
+    {
+      "case_id": "V-01",
+      "product_id": 142958,
+      "comment_id": 47365262,
+      "field": "body_raw",
+      "quote": "کتاب خاطرات به راجب زندگی مرلین مونرو ولی خ ب سانسور داره",
+      "gold": [
+        [
+          "content",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "V-02",
+      "product_id": 142958,
+      "comment_id": 44295795,
+      "field": "body_raw",
+      "quote": "زندگی نامه خانم مونرو زیبا بود و تلخ",
+      "gold": [
+        [
+          "content",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "V-03",
+      "product_id": 142958,
+      "comment_id": 40063566,
+      "field": "body_raw",
+      "quote": "فوق العاده بود. هرچی از خوب بودنش بگم کم گفتم.هم از صحافی زیباش و هم چقدر قشنگ نوشته شده بود انقدر جذاب بود که تو سه روز کلشو خوندم... واقعا عالی ممنون",
+      "gold": [
+        [
+          "print",
+          "positive"
+        ],
+        [
+          "translation",
+          "positive"
+        ],
+        [
+          "content",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "V-04",
+      "product_id": 2328532,
+      "comment_id": 35099165,
+      "field": "body_raw",
+      "quote": "درکل نسبت به پولی که میدین ارزششو داره",
+      "gold": [
+        [
+          "price",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "V-05",
+      "product_id": 2328532,
+      "comment_id": 37309279,
+      "field": "body_raw",
+      "quote": "با این بودجه بهترین هدفون برای صدا برداری و میک و میتینگ است . اگر برای گیم میخواهید پیشنهاد میکنم بقیه هدفون ها را چک کنید",
+      "gold": [
+        [
+          "price",
+          "positive"
+        ],
+        [
+          "performance",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "V-06",
+      "product_id": 2328532,
+      "comment_id": 46353725,
+      "field": "body_raw",
+      "quote": "برای ضبط پادکست خریدم بنظرم واقعا ارزش خرید داره",
+      "gold": [
+        [
+          "price",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "V-07",
+      "product_id": 2493420,
+      "comment_id": 31340772,
+      "field": "body_raw",
+      "quote": "زیبا \r\n\r\nبا تشکر از دیجی کالا",
+      "gold": [
+        [
+          "appearance",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "V-08",
+      "product_id": 2493420,
+      "comment_id": 31028064,
+      "field": "body_raw",
+      "quote": "من برای چهارده سال زدم اما برام کوچیک بود",
+      "gold": [
+        [
+          "size",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "V-09",
+      "product_id": 2493420,
+      "comment_id": 32973581,
+      "field": "body_raw",
+      "quote": "کیفیت کار خیلی خوب نبود ولی با قبنت ارائه شده خیلی خوب بود",
+      "gold": [
+        [
+          "quality",
+          "negative"
+        ],
+        [
+          "price",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "V-10",
+      "product_id": 3056743,
+      "comment_id": 54498540,
+      "field": "body_raw",
+      "quote": "نسبت به قیمت خوب",
+      "gold": [
+        [
+          "price",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "V-11",
+      "product_id": 3056743,
+      "comment_id": 52991629,
+      "field": "body_raw",
+      "quote": "برای پیاده روی روزانه و کوتاه مدت خوبه",
+      "gold": [
+        [
+          "performance",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "V-12",
+      "product_id": 3056743,
+      "comment_id": 52979920,
+      "field": "body_raw",
+      "quote": "جنسش خوب بود",
+      "gold": [
+        [
+          "material",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "V-13",
+      "product_id": 4012333,
+      "comment_id": 54322477,
+      "field": "body_raw",
+      "quote": "کوچیک تر از چیزیه که تو عکس میبینید",
+      "gold": [
+        [
+          "size",
+          "negative"
+        ],
+        [
+          "match",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "V-14",
+      "product_id": 4012333,
+      "comment_id": 54111178,
+      "field": "body_raw",
+      "quote": "تازه یک هفته استفاده کردم خوبه بوی خوبی هم داره",
+      "gold": [
+        [
+          "scent",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "V-15",
+      "product_id": 4012333,
+      "comment_id": 54147632,
+      "field": "body_raw",
+      "quote": "واقعا خوبه و خیلی خیلی پوست رو تمیز میکنه و پوست شفاف میشه .",
+      "gold": [
+        [
+          "oil_control",
+          "positive"
+        ],
+        [
+          "effect",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "V-16",
+      "product_id": 5303761,
+      "comment_id": 45441172,
+      "field": "body_raw",
+      "quote": "کیفیت معمولی",
+      "gold": []
+    },
+    {
+      "case_id": "V-17",
+      "product_id": 5303761,
+      "comment_id": 38680631,
+      "field": "body_raw",
+      "quote": "از جاهای دیگه ارزونتره خوبه",
+      "gold": [
+        [
+          "price",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "V-18",
+      "product_id": 5303761,
+      "comment_id": 38534479,
+      "field": "body_raw",
+      "quote": "رنگ و بوی کمی داره و رویهمرفته بدک نیست از جنس و درستی وزنش هم مطمئن نیستم",
+      "gold": [
+        [
+          "color",
+          "negative"
+        ],
+        [
+          "scent",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "V-19",
+      "product_id": 7745602,
+      "comment_id": 54298814,
+      "field": "body_raw",
+      "quote": "برای مدارک خیلی خوبه مخصوصا مسافرت خارج برای گذاشتن پاسپورت و مدارک و پول خیلی به درد میخوره",
+      "gold": [
+        [
+          "performance",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "V-20",
+      "product_id": 7745602,
+      "comment_id": 53745907,
+      "field": "body_raw",
+      "quote": "خوب.        ",
+      "gold": []
+    },
+    {
+      "case_id": "V-21",
+      "product_id": 7745602,
+      "comment_id": 53305146,
+      "field": "body_raw",
+      "quote": "با این قیمت به نظرم جنس خوبی داشت.",
+      "gold": [
+        [
+          "price",
+          "positive"
+        ],
+        [
+          "material",
+          "positive"
+        ]
+      ]
+    }
+  ]
+}

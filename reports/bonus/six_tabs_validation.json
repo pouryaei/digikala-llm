@@ -1,0 +1,38 @@
+{
+  "version": "Forouhar Professional MultiAgent - six primary tabs, no duplicate shopping shortcut",
+  "base": "Forouhar_Professional_MultiAgent_Final.zip",
+  "main_tabs": [
+    "همراه خرید هوشمند",
+    "جست‌وجو و کشف محصول",
+    "مقایسهٔ محصولات",
+    "دستیار تحلیلی کالا (RAG)",
+    "داشبورد و پیش‌بینی رضایت",
+    "آزمایشگاه شواهد و امتیازی"
+  ],
+  "default_tab": "جست‌وجو و کشف محصول",
+  "primary_tab_count": 6,
+  "all_primary_tabs_opened_with_AppTest": true,
+  "shopping_subtab_removed_from_bonus": true,
+  "catalogue_nested_tabs_removed": true,
+  "search_comparison_callbacks_and_persistence": "PASS",
+  "shopping_review_callback_and_persistence": "PASS",
+  "old_navigation_state_migration": "PASS",
+  "pytest": "174 passed, 7 warnings, 11 subtests passed in 44.75s",
+  "tests_passed": 174,
+  "new_navigation_tests": 6,
+  "subtests_passed": 11,
+  "readiness": "PASS",
+  "runtime": {
+    "python": "3.12.14",
+    "streamlit": "1.67.0",
+    "xgboost": "3.4.1"
+  },
+  "browser_visual_check": "Unavailable: local browser executable missing; actual Streamlit AppTest interaction passed.",
+  "original_ui_css_font_and_photographs_unchanged": true,
+  "original_data_and_model_artifacts_unchanged": true,
+  "live_gateway_calls": 0,
+  "real_api_key_in_package": false,
+  "duplicate_shopping_header_button_removed": true,
+  "professional_header_shortcut_retained": true,
+  "post_change_streamlit_smoke": "PASS: all six primary tabs; direct shopping tab; professional shortcut"
+}

@@ -1,3 +1,11 @@
+> **نسخهٔ یکپارچهٔ `Forouhar_Professional_ABSA_Final.zip`:** اصلاحات جست‌وجو، نفی، تحلیل زمینه‌محور، ارتباط ویژگی، جمع‌بندی نسبت شواهد و نمایش آزمایشگاه در کنار [برداشت زمینه‌محور از یک نظر](docs/REVIEW_CONTEXT_PREDICTION_FA.md) در یک بسته ارائه شده‌اند. برای اجرا [راهنمای شروع](START_HERE_FA.md) و برای انتشار [راهنمای GitHub](docs/GITHUB_PUBLISHING_FA.md) را ببینید.
+
+> **Contextual ABSA update — applied to Forouhar_Professional_ABSA_Final:** locally trained aspect-conditioned Transformer + explicit target scope + optional validated LLM extraction. See [راهنمای معماری و نصب](docs/CONTEXTUAL_ABSA_FA.md). The ZIP updates an existing installation; it does not replace the 100K data or XGBoost artifacts. Earlier ABSA/search/negation fixes are included.
+
+> **ABSA release (based on Forouhar_Professional_QueryUnderstanding_Final):** the product review chat now runs category-aware, full-product aspect/sentiment analysis by default. See [راهنمای معماری و ارزیابی ABSA](docs/ABSA_IMPLEMENTATION_FA.md). Run `python launch_local.py --check`, then `python launch_local.py --port 8506` if 8505 is in use. No API key or extra model download is required. The previous QA contracts remain available via `analysis_mode="legacy"`.
+
+> **Forouhar Professional — Multi-Agent Shopping Companion:** See [راهنمای اجرای نسخه جدید](START_HERE_FA.md) and [معماری همراه خرید](docs/SHOPPING_COMPANION_FA.md). Launch: `python launch_local.py --check` then `python launch_local.py` (port 8505). Existing features and data remain intact. New: [Query Understanding Agent](docs/QUERY_UNDERSTANDING_FA.md) · [Git push guide](docs/GIT_PUSH_FA.md).
+
 # فروهر | نسخه نهایی 100K و بهترین مدل + امکانات امتیازی
 
 دستیار خرید و تحلیل دیجی‌کالا با جست‌وجوی فارسی، پاسخ مستند به نظرهای واقعی،
@@ -15,7 +23,7 @@ python -m pip install -r requirements.txt
 .\RUN_FOROUHAR_FINAL.bat
 ~~~
 
-آدرس http://localhost:8505 را باز کنید و تب چهارم «آزمایشگاه شواهد و امتیازی» را انتخاب کنید.
+آدرس http://localhost:8505 را باز کنید و تب اصلی «آزمایشگاه شواهد و امتیازی» را انتخاب کنید.
 راهنمای اجرا: START_HERE_FA.md. جزئیات: docs/BONUS_GUIDE.md و
 docs/QA_GRAPH_MONITORING_FA.md. requirements.txt شامل SDKهای LangGraph و
 Langfuse است. استفاده از سرور Langfuse و LLM بیرونی اختیاری است؛ حالت محلی
@@ -54,7 +62,7 @@ python scripts/restore_100k_assets.py --archive "D:\path\to\Forouhar_100K_Final.
 python -m streamlit run app.py --server.port 8503
 ```
 
-در حالت پیش‌فرض هیچ درخواست پولی ارسال نمی‌شود. رابط دارای سه تب اصلی قبلی و تب چهارم آزمایشگاه شواهد است. نقطه ورود
+در حالت پیش‌فرض هیچ درخواست پولی ارسال نمی‌شود. رابط دارای شش تب اصلی مستقل است: همراه خرید هوشمند، جست‌وجو و کشف محصول، مقایسهٔ محصولات، دستیار تحلیلی کالا (RAG)، داشبورد و پیش‌بینی رضایت، و آزمایشگاه شواهد و امتیازی. نقطه ورود
 اصلی فقط `app.py` است؛ `qbc13_day1/` و نوت‌بوک‌های `day2/` آزمایش‌های
 تاریخی‌اند، نه سرویس نهایی.
 

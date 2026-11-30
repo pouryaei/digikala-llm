@@ -61,7 +61,17 @@ def cache_key(request,route):
     manifest=json.loads((ROOT/"storage/catalog_manifest.json").read_text(encoding="utf8"))
     hybrid=ROOT/"bonus_artifacts/retrieval/manifest.json"
     extra=hybrid.stat().st_mtime_ns if hybrid.is_file() else None
+    absa_data={}
+    if route=="qa" and request.get("review_analysis_mode") in ("absa","contextual"):
+        from src.absa import ABSA_VERSION
+        from src.dashboard_rag import review_source
+        path=Path(review_source()).resolve();stat=path.stat()
+        absa_data={"absa_version":ABSA_VERSION,"review_source":(str(path),stat.st_size,stat.st_mtime_ns)}
+        if request.get("review_analysis_mode")=="contextual":
+            from src.absa.context_model import model_signature
+            absa_data["contextual_model"]=model_signature()
     return digest({"version":VERSION,"catalog":manifest["catalog_sha256"],"hybrid_index_version":extra,
+                   "review_analysis_mode":request.get("review_analysis_mode","legacy"),**absa_data,
                    "route":route,"query":request["query"],"ids":request.get("product_ids",[]),
                    "filters":request.get("filters",{}),"method":request.get("retrieval_mode","auto"),
                    "price_unit":os.getenv("QBC13_SOURCE_PRICE_UNIT",""),"category":request.get("category")})
@@ -87,7 +97,8 @@ class TraceStore:
         safe={k:row.get(k) for k in ("trace_id","created_at","route","route_reason","engine","status","elapsed_ms",
                     "cached","api_calls","api_attempts","prompt_tokens","completion_tokens","usage_known",
                     "retrieval_method","llm_policy","evidence_count","uncovered_facets","model_outcome","langfuse_status","langfuse_trace_id","events",
-                    "professional","decisions","model_usage","attempt_limit","attempts_remaining","estimated_cost_usd","cache_origin","simulated")}
+                    "professional","decisions","model_usage","attempt_limit","attempts_remaining","estimated_cost_usd","cache_origin","simulated",
+                    "policy_version","strategy","tool_calls")}
         with self._connect() as c:
             c.execute("INSERT INTO traces VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
                       (safe["trace_id"],safe["created_at"],safe["route"],safe["engine"],safe["status"],

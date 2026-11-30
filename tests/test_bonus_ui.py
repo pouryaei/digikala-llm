@@ -17,7 +17,14 @@ class BonusUITests(TestCase):
         tree=ast.parse(APP.read_text(encoding="utf8"))
         tabs=next(ast.literal_eval(node.value) for node in tree.body if isinstance(node,ast.Assign)
                   and any(isinstance(t,ast.Name) and t.id=="MAIN_TABS" for t in node.targets))
-        self.assertEqual(len(tabs),4)
+        self.assertEqual(tabs, (
+            "همراه خرید هوشمند",
+            "جست‌وجو و کشف محصول",
+            "مقایسهٔ محصولات",
+            "دستیار تحلیلی کالا (RAG)",
+            "داشبورد و پیش‌بینی رضایت",
+            TAB,
+        ))
         self.assertEqual(tabs[-1],TAB)
         self.assertIn("render_bonus(open_review)",APP.read_text(encoding="utf8"))
 

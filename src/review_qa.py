@@ -28,7 +28,7 @@ def _format_number(n): return f"{int(n):,}"
 def _citation(ids): return "، ".join(f"نظر {i}" for i in ids)
 
 
-def _extractive_answer(s):
+def _extractive_answer(s, *, include_quotes=True):
     total = _format_number(s.total_reviews)
     relevant = _format_number(s.relevant_review_count)
     paragraphs = [f"در دادهٔ واقعیِ در دسترس برای این محصول، {total} نظر ثبت شده است."]
@@ -72,7 +72,7 @@ def _extractive_answer(s):
             paragraphs.append(f"{relevant} نظر دارای متن مرتبط پیدا شد. چند تجربهٔ واقعی کاربران:")
     # The first quotations are deliberately the real contiguous excerpts; the
     # UI also exposes the remaining evidence and comment/product identifiers.
-    for e in s.evidence[:min(4, len(s.evidence))]:
+    for e in s.evidence[:min(4, len(s.evidence))] if include_quotes else []:
         quote = e["text"].strip()
         if len(quote) > 230: quote = quote[:230].rstrip()
         paragraphs.append(f"• «{quote}» ({_citation([e['comment_id']])})")
@@ -131,7 +131,7 @@ def retrieve_review_selection(pid, query, *, source=None, data_dir=None, store=N
         return None, _insufficient(pid, "خواندن دادهٔ نظرها ناموفق بود؛ مسیر و ساختار فایل را بررسی کن.", started=started)
 
 
-def build_extractive_review(pid, selection, *, started, retrieval_seconds):
+def build_extractive_review(pid, selection, *, started, retrieval_seconds, include_quotes=True):
     """Build the existing response contract from an already-computed selection."""
     retrieval_time = retrieval_seconds
     stats = _stats(selection)
@@ -140,7 +140,7 @@ def build_extractive_review(pid, selection, *, started, retrieval_seconds):
         result["meta"]["retrieval_seconds"] = round(retrieval_time, 6)
         return result
     evidence = selection.evidence
-    answer = _extractive_answer(selection)
+    answer = _extractive_answer(selection, include_quotes=include_quotes)
     meta = {"generation_mode": "extractive", "retrieval_seconds": round(retrieval_time, 6),
             "api_calls": 0, "api_attempts": 0, "prompt_tokens": 0, "completion_tokens": 0,
             "usage_known": True, "cached": False, "citation_check": "exact source excerpts and product-scoped IDs"}
@@ -151,7 +151,7 @@ def build_extractive_review(pid, selection, *, started, retrieval_seconds):
             "meta": meta}
 
 
-def ask_reviews(product_id, query, *, source=None, data_dir=None, store=None, generation_mode=None, llm=None, top_k=8, use_cache=True, product_title=None):
+def ask_reviews(product_id, query, *, source=None, data_dir=None, store=None, generation_mode=None, llm=None, top_k=8, use_cache=True, product_title=None, product=None, analysis_mode="legacy"):
     started = perf_counter()
     pid = identifier(product_id)
     if not isinstance(query, str) or not query.strip() or len(query.strip()) > 1000:
@@ -159,11 +159,38 @@ def ask_reviews(product_id, query, *, source=None, data_dir=None, store=None, ge
     query = query.strip()
     mode = (generation_mode or os.environ.get("QBC13_REVIEW_GENERATION_MODE", "extractive")).lower().strip()
     if mode not in {"extractive", "llm"}: raise ValueError("generation_mode must be extractive or llm")
+    if analysis_mode not in {"contextual", "absa", "legacy"}:
+        raise ValueError("analysis_mode must be contextual, absa or legacy")
+    if analysis_mode == "contextual":
+        from .absa.contextual import try_contextual,optional_contextual
+        result,work=try_contextual(pid,query,source=source,data_dir=data_dir,store=store,
+                    product=product,product_title=product_title,top_k=top_k,use_cache=use_cache,started=started)
+        if result is not None:
+            if work is not None and (mode=="llm" or llm is not None):
+                result=optional_contextual(result,work,llm=llm,use_cache=use_cache)
+            result["meta"]["total_seconds"]=round(perf_counter()-started,6)
+            return result
+        mode,llm="extractive",None
+    if analysis_mode == "absa":
+        from .absa.service import try_absa, optional_summary
+        result = try_absa(pid, query, source=source, data_dir=data_dir, store=store,
+                          product=product, product_title=product_title, top_k=top_k,
+                          use_cache=use_cache, started=started)
+        if result is not None:
+            if "absa" in result and result.get("answer") and (mode == "llm" or llm is not None):
+                result = optional_summary(result, query, llm=llm, use_cache=use_cache)
+            result["meta"]["total_seconds"] = round(perf_counter()-started, 6)
+            return result
+        # Pure recommendation statistics and unsupported free-text questions
+        # keep the old local retrieval. An API call for a legacy question
+        # requires selecting analysis_mode="legacy" explicitly.
+        mode, llm = "extractive", None
     selection, failure = retrieve_review_selection(pid, query, source=source, data_dir=data_dir, store=store,
                                                    top_k=top_k, product_title=product_title, started=started)
     if failure is not None:
         return failure
-    answer = build_extractive_review(pid, selection, started=started, retrieval_seconds=perf_counter()-started)
+    answer = build_extractive_review(pid, selection, started=started, retrieval_seconds=perf_counter()-started,
+                                     include_quotes=analysis_mode=="legacy")
     if answer["answer"] is None:
         return answer
     if mode == "llm" or llm is not None:

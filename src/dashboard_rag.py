@@ -157,11 +157,12 @@ def categories():
     return {"items": sorted(labels), "scope": DATA_SCOPE}
 
 
-def ask(product_id, query, *, source=None):
-    # Local answering is independent of the dashboard web backend address.
-    # Direct product tab stays local; paid requests use ProfessionalWorkflow.
+def ask(product_id, query, *, source=None, allow_llm=False, analysis_mode="contextual"):
+    # Default: full-product local ABSA. Explicit opt-in for complex synthesis
+    # reuses Professional's bounded policy; statistics stay local.
     return run_rag_pipeline(query, product_id, source=source if source is not None else review_source(),
-                            generation_mode="extractive")
+                            analysis_mode=analysis_mode,
+                            generation_mode="llm" if allow_llm is True and analysis_mode in ("absa","contextual") else "extractive")
 
 
 def compare(product_ids, query=None):
@@ -188,7 +189,8 @@ def dispatch(method, path, payload):
     if method == "POST" and path == "/api/search":
         return search(payload["query"], payload.get("filters"), payload.get("limit", 5))
     if method == "POST" and path == "/api/reviews/ask":
-        return ask(payload["product_id"], payload["query"])
+        return ask(payload["product_id"], payload["query"],
+                   allow_llm=payload.get("allow_llm") is True, analysis_mode=payload.get("analysis_mode","contextual"))
     if method == "POST" and path == "/api/products/compare":
         return compare(payload["product_ids"], payload.get("query"))
     if method == "GET" and path == "/api/categories":

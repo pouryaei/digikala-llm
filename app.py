@@ -31,12 +31,14 @@ PAGES = (
     "پیش‌بینی پیشنهاد خرید",
 )
 MAIN_TABS = (
-    "جست‌وجوی محصول",
+    "همراه خرید هوشمند",
+    "جست‌وجو و کشف محصول",
+    "مقایسهٔ محصولات",
     "دستیار تحلیلی کالا (RAG)",
     "داشبورد و پیش‌بینی رضایت",
     "آزمایشگاه شواهد و امتیازی",
 )
-CATALOG_TABS = ("جست‌وجو و کشف محصول", "مقایسهٔ محصولات")
+SHOPPING_TAB, DISCOVERY_TAB, COMPARISON_TAB, REVIEW_TAB, DASHBOARD_TAB, BONUS_TAB = MAIN_TABS
 SEARCH_EXAMPLES = (
     ("کولهٔ لپ‌تاپ", "کولهٔ سبک برای لپ‌تاپ که خریدارها از فضای آن راضی‌اند"),
     ("هدفون بی‌سیم", "هدفون بی‌سیم با کیفیت صدای خوب برای استفادهٔ روزمره"),
@@ -837,30 +839,56 @@ def example_buttons(prefix, input_key, examples):
 
 def switch_page(page):
     st.session_state["page"] = page
-    if page in (PAGES[0], PAGES[2]):
-        st.session_state["main_tabs"] = MAIN_TABS[0]
-        st.session_state["catalog_tabs"] = CATALOG_TABS[1] if page == PAGES[2] else CATALOG_TABS[0]
-    elif page == PAGES[1]:
-        st.session_state["main_tabs"] = MAIN_TABS[1]
-    else:
-        st.session_state["main_tabs"] = MAIN_TABS[2]
+    st.session_state["main_tabs"] = {
+        PAGES[0]: DISCOVERY_TAB,
+        PAGES[1]: REVIEW_TAB,
+        PAGES[2]: COMPARISON_TAB,
+        PAGES[3]: DASHBOARD_TAB,
+        PAGES[4]: DASHBOARD_TAB,
+    }.get(page, DASHBOARD_TAB)
 
 
-def remember_products(items):
-    known = st.session_state.setdefault("review_product_catalog", {})
+def restore_navigation():
+    """Keep the discovery home and migrate any old nested-tab session."""
+    current = st.session_state.get("main_tabs")
+    if current == PAGES[0]:
+        switch_page(PAGES[2] if st.session_state.get("catalog_tabs") == COMPARISON_TAB else PAGES[0])
+    elif current not in MAIN_TABS:
+        switch_page(st.session_state.get("page", PAGES[0]))
+    if st.session_state.get("bonus_lab_tabs") == SHOPPING_TAB:
+        if st.session_state["main_tabs"] == BONUS_TAB:
+            st.session_state["main_tabs"] = SHOPPING_TAB
+        st.session_state["bonus_lab_tabs"] = "مسیریاب و مانیتورینگ"
+
+
+def set_review_products(items, *, select_single=False):
+    """Replace active choices; product-specific chat histories are independent."""
+    known = {}
     for item in items:
         identifier = product_id_value(item.get("product_id"))
         if identifier is not None:
             known[identifier] = str(item.get("title_fa") or f"محصول {identifier}")
+    st.session_state["review_product_catalog"] = known
+    st.session_state["review_product_choice"] = next(iter(known)) if select_single and len(known) == 1 else None
+    st.session_state.pop("queued_review_question", None)
     return known
 
 
 def open_review(product_id, title=None):
-    remember_products([{"product_id": product_id, "title_fa": title}])
+    identifier = product_id_value(product_id)
+    if identifier is None:
+        return
+    known = st.session_state.get("review_product_catalog", {})
+    if identifier not in known:
+        set_review_products([{"product_id": identifier, "title_fa": title}])
+    elif title:
+        known[identifier] = str(title)
     switch_page(PAGES[1])
-    st.session_state["review_id"] = str(product_id)
-    st.session_state["review_product_choice"] = product_id
+    st.session_state["review_id"] = str(identifier)
+    st.session_state["review_product_choice"] = identifier
+    st.session_state.pop("review_lookup_result", None)
     st.session_state.pop("review_result", None)
+    st.session_state.pop("queued_review_question", None)
 
 
 def comparison_selection():
@@ -949,6 +977,8 @@ def discovery():
         example_buttons("search", "search_query", SEARCH_EXAMPLES)
     if submitted:
         st.session_state.pop("search_result", None)
+        st.session_state.pop("review_lookup_result", None)
+        set_review_products([])
         try:
             payload = {"query": require_text(query, "نیاز خود را کوتاه توضیح دهید."), "limit": limit}
             filters = build_filters(*filter_values)
@@ -974,10 +1004,11 @@ def discovery():
             st.text(f"درخواست جست‌وجو · {submitted_query}")
         show_filters(data, requested=st.session_state.get("search_used_filters", False))
         items = records(data, "items")
+        if submitted and items:
+            set_review_products(items)
         if items == []:
             st.info("محصولی برای این درخواست پیدا نشد. نام محصول یا فیلتر برند و قیمت را تغییر دهید.")
         if items:
-            remember_products(items)
             st.subheader(f"نتایج جست‌وجو · {len(items)} محصول", anchor=False)
             for index in range(0, len(items), 2):
                 group = items[index:index + 2]
@@ -992,6 +1023,8 @@ def discovery():
             lookup = st.form_submit_button("نمایش محصول")
         if lookup:
             st.session_state.pop("lookup_result", None)
+            st.session_state.pop("review_lookup_result", None)
+            set_review_products([])
             try:
                 identifier = number(raw_id)
                 run_request("lookup_result", f"/api/products/{identifier}", method="GET")
@@ -1001,7 +1034,8 @@ def discovery():
         if data is not None:
             product = data.get("product")
             if isinstance(product, dict):
-                remember_products([product])
+                if lookup:
+                    set_review_products([product])
                 product_card(product, "lookup")
             else:
                 st.error("پاسخ سرویس شامل اطلاعات محصول نبود.")
@@ -1053,6 +1087,7 @@ def select_review_product():
                 submitted = action.form_submit_button("یافتن محصول", width="stretch")
             if submitted:
                 st.session_state.pop("review_lookup_result", None)
+                known = set_review_products([])
                 try:
                     value = require_text(lookup, "نام یا شناسهٔ محصول را وارد کنید.")
                     if re.fullmatch(r"[0-9]+", value.translate(DIGITS)):
@@ -1068,12 +1103,8 @@ def select_review_product():
                 items = [product] if isinstance(product, dict) else records(data, "items")
                 if items == []:
                     st.info("محصولی برای انتخاب پیدا نشد. نام دقیق یا شناسهٔ دیگری وارد کنید.")
-                if items:
-                    choices = [product_id_value(item.get("product_id")) for item in items]
-                    choices = [identifier for identifier in choices if identifier is not None]
-                    remember_products(items)
-                    if submitted and len(choices) == 1:
-                        st.session_state["review_product_choice"] = choices[0]
+                if submitted and items:
+                    known = set_review_products(items, select_single=True)
 
         if st.session_state.get("review_product_choice") not in known:
             st.session_state["review_product_choice"] = None
@@ -1102,14 +1133,32 @@ def render_chat_reply(entry, identifier):
         st.info(data.get("reason") or "برای این سؤال شواهد کافی پیدا نشد. دربارهٔ ویژگی دیگری از همین محصول بپرسید.")
     else:
         show_answer(data["answer"])
-        show_evidence(verified_evidence(data["evidence"], [identifier]))
+        if "absa" in data:
+            from absa_ui import render_absa_details
+            render_absa_details(data)
+        else:
+            show_evidence(verified_evidence(data["evidence"], [identifier]))
+            st.caption("مسیر پرسش‌وپاسخ مستند قبلی؛ این سؤال یا سرویس از جدول ABSA استفاده نکرد.")
+
+    if data.get("answer_mode")=="insufficient_evidence" and "absa" in data:
+        from absa_ui import render_absa_details
+        render_absa_details(data)
     if data.get("meta", {}).get("fallback_reason"):
-        st.caption("جمع‌بندی مدل زبانی معتبر نبود؛ پاسخ مستند محلی نمایش داده شد.")
+        why=data["meta"]["fallback_reason"]
+        captions={
+            "simple_question_local_answer_sufficient":"پاسخ محلی برای این پرسش کافی است؛ فراخوانی مدل لازم نبود.",
+            "group_key_unavailable":"کلید گروه تنظیم نشده است؛ تحلیل مستند محلی نمایش داده شد.",
+            "request_budget_exhausted":"سقف تلاش‌های مدل مصرف شده است؛ پاسخ محلی حفظ شد.",
+            "requested_facets_uncovered":"بعضی ویژگی‌های خواسته‌شده شاهد کافی ندارند؛ مدل فراخوانی نشد.",
+            "too_few_distinct_witnesses":"تعداد شواهد مستقل برای جمع‌بندی مدل کافی نیست.",
+        }
+        st.caption(captions.get(why,"جمع‌بندی مدل زبانی در دسترس یا معتبر نبود؛ پاسخ مستند محلی نمایش داده شد."))
+
     st.caption(f"زمان پاسخ · {entry['elapsed']:.2f} ثانیه")
 
 
 def review_qa():
-    page_heading(MAIN_TABS[1], "محصول را انتخاب کنید و دربارهٔ تجربهٔ خریداران گفتگو کنید.")
+    page_heading(REVIEW_TAB, "محصول را انتخاب کنید و دربارهٔ تجربهٔ خریداران گفتگو کنید.")
     identifier = select_review_product()
     histories = st.session_state.setdefault("review_chats", {})
     if identifier is None:
@@ -1118,13 +1167,20 @@ def review_qa():
         return
 
     title = st.session_state["review_product_catalog"][identifier]
+    st.caption("تحلیل Contextual ABSA: مدل محلی آموزش‌دیده، ویژگی و محصولِ هدف را در متن بررسی می‌کند.")
+    allow_review_llm = st.checkbox(
+        "اجازهٔ استفاده از مدل زبانی برای تحلیل معنایی موارد مبهم این محصول",
+        value=False,key=f"review_absa_llm_{identifier}",
+        help="پیش‌فرض تحلیل محلی است. با اجازه، حداکثر دو عبارت مبهم و زمینهٔ محدود به API گروه ارسال می‌شود؛ نتیجهٔ معتبر وارد شمارش محلی می‌شود.",
+    )
     history = histories.setdefault(identifier, [])
     left, right = st.columns([4, 1], vertical_alignment="center")
     left.text(title)
     if right.button("پاک کردن گفتگو", key=f"reset_chat_{identifier}", disabled=not history):
         history.clear()
 
-    for column, (label, question) in zip(st.columns(3), REVIEW_EXAMPLES):
+    examples = (*REVIEW_EXAMPLES, ("خلاصهٔ نقاط قوت و ضعف", "ویژگی‌های خوب و بد پرتکرار این محصول چیست؟"))
+    for column, (label, question) in zip(st.columns(4), examples):
         column.button(label, key=f"review_example_{label}", on_click=queue_review_question,
                       args=(identifier, question), width="stretch")
 
@@ -1147,7 +1203,8 @@ def review_qa():
     with st.chat_message("assistant"):
         try:
             with st.spinner("در حال پیدا کردن نظرها و آماده کردن پاسخ…"):
-                entry = api_call("POST", "/api/reviews/ask", {"product_id": identifier, "query": question})
+                entry = api_call("POST", "/api/reviews/ask", {"product_id": identifier, "query": question,
+                                                              "analysis_mode":"contextual","allow_llm":allow_review_llm})
         except APIError as error:
             entry = {"error": str(error)}
         history.append({"role": "assistant", "entry": entry})
@@ -1358,7 +1415,7 @@ def analytics_rows(rows):
 
 def analytics():
     from analytics_service import BUNDLED_ANALYTICS_DIR, bundled_catalog_scope, resolve_analytics_files
-    page_heading(MAIN_TABS[2])
+    page_heading(DASHBOARD_TAB)
     try:
         using_bundled = resolve_analytics_files()[0].parent == BUNDLED_ANALYTICS_DIR
     except FileNotFoundError:
@@ -1485,6 +1542,46 @@ def prediction(show_heading=True):
     render_prediction_report()
 
 
+
+def render_prediction_context(context):
+    """Show direct interpretations and verbatim evidence before raw scores."""
+    if not isinstance(context, dict) or not context.get("has_evidence"):
+        return False
+    st.markdown("**برداشت زمینه‌محور از متن نظر**")
+    labels = {
+        "positive_with_caveat": ("رضایت کلی همراه با ایراد", "green"),
+        "positive": ("ارزیابی کلی مثبت", "green"),
+        "negative_with_benefit": ("نارضایتی کلی همراه با نکتهٔ مثبت", "red"),
+        "negative": ("ارزیابی کلی منفی", "red"),
+        "mixed": ("ارزیابی کلی دوگانه", "gray"),
+        "neutral": ("ارزیابی کلی خنثی", "gray"),
+        "aspect_specific": ("ارزیابی ویژگی‌ها؛ بدون نظر کلی صریح", "gray"),
+        "not_stated": ("نظر کلی صریح نیست", "gray"),
+    }
+    caption, color = labels.get(context.get("profile"), labels["not_stated"])
+    st.badge(caption, color=color)
+    show_answer(context["summary"])
+    advice = {
+        "positive": "خرید را صریحاً توصیه کرده است.",
+        "negative": "صریحاً گفته است که خرید را توصیه نمی‌کند.",
+        "mixed": "هم توصیه و هم عدم توصیه به خرید بیان شده است.",
+        "not_expressed": "توصیه یا عدم‌توصیهٔ صریح در متن شناسایی نشد.",
+    }
+    st.caption("قصد توصیه در خود نظر: " + advice.get(context.get("recommendation_intent"), advice["not_expressed"]))
+    with st.expander("شواهد برداشت زمینه‌محور"):
+        groups = [("ارزیابی کلی", context["overall_evidence"]), ("توصیهٔ صریح", context["recommendation_evidence"])]
+        groups += [(a["label"], a["evidence"]) for a in context["aspects"]]
+        for label, evidence in groups:
+            if not evidence:
+                continue
+            st.markdown(f"**{label}**")
+            for item in evidence:
+                sign = {"positive": "مثبت", "negative": "منفی", "neutral": "خنثی"}[item["polarity"]]
+                field = "عنوان" if item["field"] == "title_raw" else "متن"
+                st.caption(f"{field} نظر · {sign}")
+                st.text(item["quote"])
+    return True
+
 def render_prediction_result(data):
     if data.get("valid") is False:
         reasons = {
@@ -1509,7 +1606,13 @@ def render_prediction_result(data):
     }[label]
     with st.container(border=True):
         st.subheader("نتیجهٔ پیش‌بینی", anchor=False)
+        contextual = render_prediction_context(data.get("review_context"))
+        if contextual:
+            st.divider()
+        st.markdown("**پیش‌بینی خام برچسب پیشنهاد خرید**")
         st.badge(LABELS[label], color=color, icon=icon)
+        if contextual and label == "no_idea":
+            st.caption("no_idea برچسب آماریِ توصیهٔ خرید است؛ رضایت یا ایرادهای بیان‌شده در متن را نفی نمی‌کند.")
         st.code(label, language=None)
         confidence = percent(data.get("confidence"))
         if confidence != MISSING:
@@ -1575,7 +1678,7 @@ def _load_local_settings():
 
 
 def open_professional():
-    st.session_state["main_tabs"] = MAIN_TABS[3]
+    st.session_state["main_tabs"] = BONUS_TAB
     st.session_state["bonus_lab_tabs"] = "مسیریاب و مانیتورینگ"
 
 
@@ -1597,21 +1700,23 @@ def main():
     scope = bundled_catalog_scope()
     if scope:
         st.caption(f"دادهٔ همراه نسخه: {scope['product_count']:,} محصول و {scope['review_rows']:,} نظر واقعی")
-    if "main_tabs" not in st.session_state:
-        switch_page(st.session_state.get("page", PAGES[0]))
+    restore_navigation()
     with st.container(horizontal=True,vertical_alignment="center"):
         st.button("دستیار حرفه‌ای · انتخاب خودکار مدل",on_click=open_professional,key="open_professional",icon=":material/auto_awesome:")
         st.caption("برای درخواست آزاد و تحلیل پیچیده، دستیار حرفه‌ای را باز کنید؛ تب‌های تخصصی برای کار مستقیم و محلی‌اند.")
-    search_tab, review_tab, dashboard_tab, bonus_tab = st.tabs(MAIN_TABS, key="main_tabs", on_change="rerun")
-    if search_tab.open:
-        with search_tab:
-            discovery_tab, comparison_tab = st.tabs(CATALOG_TABS, key="catalog_tabs", on_change="rerun")
-            if discovery_tab.open:
-                with discovery_tab:
-                    discovery()
-            if comparison_tab.open:
-                with comparison_tab:
-                    comparison()
+    shopping_tab, discovery_tab, comparison_tab, review_tab, dashboard_tab, bonus_tab = st.tabs(
+        MAIN_TABS, key="main_tabs", on_change="rerun"
+    )
+    if shopping_tab.open:
+        with shopping_tab:
+            from bonus.shopping.dashboard import render_shopping
+            render_shopping(open_review)
+    if discovery_tab.open:
+        with discovery_tab:
+            discovery()
+    if comparison_tab.open:
+        with comparison_tab:
+            comparison()
     if review_tab.open:
         with review_tab:
             review_qa()

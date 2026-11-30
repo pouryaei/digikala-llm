@@ -3,3 +3,5 @@
 -r requirements-data.txt
 -r requirements-bonus-observability.txt
 -r requirements-llm.txt
+# Contextual ABSA inference: trained NumPy weights; PyTorch only for retraining.
+numpy>=1.26,<3

@@ -97,6 +97,8 @@ def main(argv=None):
     ask.add_argument("--product-id")
     ask.add_argument("--source", help="Optional alternate SQLite/Parquet/JSONL/M1 ZIP review source.")
     ask.add_argument("--mode", choices=["extractive", "llm"], default="extractive")
+    ask.add_argument("--analysis-mode", choices=["contextual","absa","legacy"], default="contextual",
+                     help="Full-product aspect analysis (default) or legacy QA.")
     ask.add_argument("--search-mode", choices=["bm25", "dense", "hybrid"], default="bm25")
     ask.add_argument("--top-k", type=int, default=8)
     ask.add_argument("--no-cache", action="store_true")
@@ -126,7 +128,8 @@ def main(argv=None):
                 print("برای این عبارت و فیلترها محصولی در کاتالوگ بسته پیدا نشد.")
         elif args.command == "ask":
             result = run_rag_pipeline(args.query, args.product_id, source=args.source, search_mode=args.search_mode,
-                                      generation_mode=args.mode, top_k=args.top_k, use_cache=not args.no_cache)
+                                      generation_mode=args.mode, top_k=args.top_k, use_cache=not args.no_cache,
+                                      analysis_mode=args.analysis_mode)
             _json(result) if args.json else _print_answer(result)
         else:
             result = compare_products(args.product_id, args.query, source=args.source, top_k=args.top_k,

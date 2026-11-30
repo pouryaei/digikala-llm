@@ -32,7 +32,7 @@ class PinkBlueDashboardTests(TestCase):
         with patch.dict(os.environ, ENV), patch("requests.request", side_effect=AssertionError("unexpected API call")):
             app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
             self.assertFalse(app.exception)
-            self.assertEqual(app.session_state["main_tabs"], "جست‌وجوی محصول")
+            self.assertEqual(app.session_state["main_tabs"], "جست‌وجو و کشف محصول")
             app.text_input(key="search_query").set_value(QUERY)
             app.button(key="FormSubmitter:search-جست‌وجو").click().run()
             self.assertFalse(app.exception)

@@ -1,0 +1,126 @@
+{
+  "base_archive": "Forouhar_Professional_QueryUnderstanding_Final.zip",
+  "base_sha256": "7f438249575eaef45b1ba6856d7c19fd5c34ac757dd0863cec621922fef8584a",
+  "existing_unchanged_files": 351,
+  "existing_modified_files": [
+    ".env.example",
+    "README.md",
+    "START_HERE_FA.md",
+    "app.py",
+    "bonus/dashboard.py",
+    "bonus/evaluate_qa_graph.py",
+    "bonus/graph.py",
+    "bonus/observability.py",
+    "bonus/professional.py",
+    "launch_local.py",
+    "pipeline.py",
+    "rag/pipeline.py",
+    "scripts/validate_live_qa.py",
+    "src/dashboard_rag.py",
+    "src/rag.py",
+    "src/review_qa.py",
+    "src/search_qa.py",
+    "task2_api.py",
+    "ui_entrypoints/task2_api.py",
+    "ui_services.py"
+  ],
+  "protected_asset_file_count": 41,
+  "protected_assets_unchanged": true,
+  "product_count": 100000,
+  "review_count": 1874457,
+  "pytest": {
+    "passed": 239,
+    "previous_tests": 190,
+    "new_absa_tests": 49,
+    "subtests_passed": 11,
+    "warnings": 7,
+    "command": "python -m pytest -q --disable-warnings",
+    "log_tail": "239 passed, 7 warnings, 11 subtests passed in 63.36s (0:01:03)"
+  },
+  "readiness": "PASS | 100,000 products | 1,874,457 reviews | Python 3.12.14 | XGBoost 3.4.1 | LangGraph | ABSA | Streamlit 1.67.0",
+  "streamlit_http_health": "200 OK; separate AppTest exercised the actual RAG tab",
+  "query_understanding": {
+    "passed": 20,
+    "total": 20,
+    "live_api_attempts": 0
+  },
+  "shopping": {
+    "all_passed": true,
+    "runs": 30,
+    "real_gateway_attempts": 0
+  },
+  "absa": {
+    "development": {
+      "tp": 59,
+      "fp": 2,
+      "fn": 3,
+      "cases": 56,
+      "exact": 52,
+      "precision": 0.9672,
+      "recall": 0.9516,
+      "f1": 0.9593
+    },
+    "diagnostic_after_refinement": {
+      "tp": 30,
+      "fp": 1,
+      "fn": 6,
+      "cases": 28,
+      "exact": 24,
+      "precision": 0.9677,
+      "recall": 0.8333,
+      "f1": 0.8955
+    },
+    "independent_small_verification": {
+      "tp": 8,
+      "fp": 4,
+      "fn": 19,
+      "cases": 21,
+      "exact": 6,
+      "precision": 0.6667,
+      "recall": 0.2963,
+      "f1": 0.4103
+    }
+  },
+  "live_gateway_calls": 0,
+  "test_environment": {
+    "python": "3.12.14",
+    "xgboost": "3.4.1",
+    "streamlit": "1.67.0",
+    "duckdb": "2.0.1",
+    "scikit_learn": "1.9.1"
+  },
+  "limitations": [
+    "No live LLM/API quality test; model adapter exercised with controlled fixtures.",
+    "Local ABSA is lexical/clause based, not a trained Persian aspect model; separate random verification is small and shows residual implicit-aspect misses.",
+    "Base Python 3.11 compatibility remains not executed here; Python 3.12.14 tested.",
+    "The retained base sklearn artifacts emit InconsistentVersionWarning (built on 1.8.0, executed on 1.9.1); load/prediction and tests succeeded."
+  ],
+  "credential_scan": {
+    "status": "passed",
+    "real_env_included": false,
+    "key_pattern_matches_excluding_known_fixtures": 0
+  },
+  "new_files": [
+    "absa_ui.py",
+    "docs/ABSA_IMPLEMENTATION_FA.md",
+    "evaluation/absa/annotated_statements.json",
+    "evaluation/absa/random_review_audit.json",
+    "evaluation/absa/random_review_verification.json",
+    "phase4_llm/absa_service.py",
+    "reports/absa/diagnostic_before_refinement.json",
+    "reports/absa/evaluation.json",
+    "reports/absa/release_validation.json",
+    "scripts/evaluate_absa.py",
+    "src/absa/__init__.py",
+    "src/absa/aggregator.py",
+    "src/absa/extractor.py",
+    "src/absa/intent.py",
+    "src/absa/schemas.py",
+    "src/absa/sentiment.py",
+    "src/absa/service.py",
+    "src/absa/summarizer.py",
+    "src/absa/taxonomy.py",
+    "src/absa/validator.py",
+    "tests/test_absa.py"
+  ]
+}

@@ -1,0 +1,754 @@
+{
+  "version": "1",
+  "note": "Manually annotated, targeted development examples from bundled real reviews; not a random held-out sample. Labels describe the cited statement only, not the entire review. Unknown/neutral/speculative statements have no polarized pair.",
+  "cases": [
+    {
+      "case_id": "ABSA-001",
+      "product_id": 3056743,
+      "comment_id": 53666592,
+      "field": "body_raw",
+      "quote": "چسبش زود وامیره",
+      "gold": [
+        [
+          "glue",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-002",
+      "product_id": 3056743,
+      "comment_id": 52397561,
+      "field": "disadvantages_raw",
+      "quote": "زیره کفش ضعیفه",
+      "gold": [
+        [
+          "outsole",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-003",
+      "product_id": 3056743,
+      "comment_id": 53088732,
+      "field": "disadvantages_raw",
+      "quote": "دور دوزی نشده",
+      "gold": [
+        [
+          "stitching",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-004",
+      "product_id": 3056743,
+      "comment_id": 53088732,
+      "field": "disadvantages_raw",
+      "quote": "قالب کفش بزرگ و مردانه هست",
+      "gold": [
+        [
+          "size",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-005",
+      "product_id": 3056743,
+      "comment_id": 54636350,
+      "field": "disadvantages_raw",
+      "quote": "زود کثیف میشه",
+      "gold": [
+        [
+          "cleaning",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-006",
+      "product_id": 3056743,
+      "comment_id": 54636350,
+      "field": "disadvantages_raw",
+      "quote": "اگر کثیف بشه سخت میشه پاکش کرد",
+      "gold": [
+        [
+          "cleaning",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-007",
+      "product_id": 3056743,
+      "comment_id": 54636350,
+      "field": "advantages_raw",
+      "quote": "بدون هیچگونه اذیت کردن پا",
+      "gold": [
+        [
+          "comfort",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-008",
+      "product_id": 3056743,
+      "comment_id": 54636350,
+      "field": "advantages_raw",
+      "quote": "بدون هیچگونه چسب کاری یا خرابی کفش",
+      "gold": [
+        [
+          "glue",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-009",
+      "product_id": 3056743,
+      "comment_id": 54636350,
+      "field": "advantages_raw",
+      "quote": "قسمت کشی بودن زبانه کفش",
+      "gold": [
+        [
+          "laces",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-010",
+      "product_id": 3056743,
+      "comment_id": 52722229,
+      "field": "body_raw",
+      "quote": "کفی نرم و انعطاف پذیر داره",
+      "gold": [
+        [
+          "insole",
+          "positive"
+        ],
+        [
+          "softness",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-011",
+      "product_id": 3056743,
+      "comment_id": 52722229,
+      "field": "body_raw",
+      "quote": "ضربه زمین رو خیلی خوب جذب میکنه",
+      "gold": [
+        [
+          "cushion",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-012",
+      "product_id": 3056743,
+      "comment_id": 52722229,
+      "field": "advantages_raw",
+      "quote": "خوش ساخت و ظاهر عالی",
+      "gold": [
+        [
+          "quality",
+          "positive"
+        ],
+        [
+          "appearance",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-013",
+      "product_id": 3056743,
+      "comment_id": 52275849,
+      "field": "body_raw",
+      "quote": "راحت اما زشت",
+      "gold": [
+        [
+          "comfort",
+          "positive"
+        ],
+        [
+          "appearance",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-014",
+      "product_id": 3056743,
+      "comment_id": 52431927,
+      "field": "advantages_raw",
+      "quote": "زشته",
+      "gold": [
+        [
+          "appearance",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-015",
+      "product_id": 3056743,
+      "comment_id": 52431927,
+      "field": "body_raw",
+      "quote": "قیافه بند ها زشت بود و کفی جالبی نداشت",
+      "gold": [
+        [
+          "appearance",
+          "negative"
+        ],
+        [
+          "insole",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-016",
+      "product_id": 3056743,
+      "comment_id": 53046397,
+      "field": "body_raw",
+      "quote": "تمیز کردنش سخته",
+      "gold": [
+        [
+          "cleaning",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-017",
+      "product_id": 3056743,
+      "comment_id": 52986685,
+      "field": "body_raw",
+      "quote": "یکم فقط سریع کثیف میشه",
+      "gold": [
+        [
+          "cleaning",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-018",
+      "product_id": 3056743,
+      "comment_id": 52975842,
+      "field": "body_raw",
+      "quote": "چسبش کنده میشه",
+      "gold": [
+        [
+          "glue",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-019",
+      "product_id": 3056743,
+      "comment_id": 52975842,
+      "field": "body_raw",
+      "quote": "زیره از پارچه جدا میشه",
+      "gold": [
+        [
+          "outsole",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-020",
+      "product_id": 3056743,
+      "comment_id": 53780363,
+      "field": "disadvantages_raw",
+      "quote": "لژ کفش فوق العاده بی کیفیت هست",
+      "gold": [
+        [
+          "outsole",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-021",
+      "product_id": 3056743,
+      "comment_id": 53325910,
+      "field": "disadvantages_raw",
+      "quote": "جنس کف کفش یه کم ضعیف هست",
+      "gold": [
+        [
+          "outsole",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-022",
+      "product_id": 3056743,
+      "comment_id": 53780363,
+      "field": "body_raw",
+      "quote": "قطعا به زودی زرد رنگ خواهد شد",
+      "gold": []
+    },
+    {
+      "case_id": "ABSA-023",
+      "product_id": 3056743,
+      "comment_id": 53780363,
+      "field": "body_raw",
+      "quote": "راه رفتن های سبک",
+      "gold": []
+    },
+    {
+      "case_id": "ABSA-024",
+      "product_id": 3056743,
+      "comment_id": 53588886,
+      "field": "body_raw",
+      "quote": "سفیدی جنس کفی بعد از یه مدت تغییر رنگ میده",
+      "gold": [
+        [
+          "color_stability",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-025",
+      "product_id": 3056743,
+      "comment_id": 54291898,
+      "field": "disadvantages_raw",
+      "quote": "بیشتر از یک ربع پیاده روی کردم پام رو داشت اذیت میکرد",
+      "gold": [
+        [
+          "comfort",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-026",
+      "product_id": 3056743,
+      "comment_id": 53521928,
+      "field": "advantages_raw",
+      "quote": "نرم و انعطاف پذیر",
+      "gold": [
+        [
+          "softness",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-027",
+      "product_id": 3056743,
+      "comment_id": 52171207,
+      "field": "advantages_raw",
+      "quote": "سبک",
+      "gold": [
+        [
+          "weight",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-028",
+      "product_id": 3056743,
+      "comment_id": 52171207,
+      "field": "disadvantages_raw",
+      "quote": "تک رنگ بودن (سفید) که فعلا امکان انتخاب رنگ نیس",
+      "gold": [
+        [
+          "color",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-029",
+      "product_id": 3056743,
+      "comment_id": 54652494,
+      "field": "body_raw",
+      "quote": "ی کفش با کیفیت معمولی",
+      "gold": []
+    },
+    {
+      "case_id": "ABSA-030",
+      "product_id": 2493420,
+      "comment_id": 29638922,
+      "field": "body_raw",
+      "quote": "قشنگه ولی خیلی کوچیکه",
+      "gold": [
+        [
+          "appearance",
+          "positive"
+        ],
+        [
+          "size",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-031",
+      "product_id": 2493420,
+      "comment_id": 29572023,
+      "field": "disadvantages_raw",
+      "quote": "چاپش کم رنگ",
+      "gold": [
+        [
+          "print_design",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-032",
+      "product_id": 2493420,
+      "comment_id": 29572023,
+      "field": "advantages_raw",
+      "quote": "گرم",
+      "gold": [
+        [
+          "warmth",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-033",
+      "product_id": 2493420,
+      "comment_id": 30199740,
+      "field": "body_raw",
+      "quote": "اطلاعات سایز بندی اشتباه است و باید 2تا3سایز بزرگتر سفارش دهید",
+      "gold": [
+        [
+          "size",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-034",
+      "product_id": 2493420,
+      "comment_id": 30199740,
+      "field": "body_raw",
+      "quote": "بوی نفت میدهند",
+      "gold": [
+        [
+          "scent",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-035",
+      "product_id": 142958,
+      "comment_id": 24306289,
+      "field": "advantages_raw",
+      "quote": "کیفیت چاپ عالی",
+      "gold": [
+        [
+          "print",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-036",
+      "product_id": 142958,
+      "comment_id": 31188523,
+      "field": "advantages_raw",
+      "quote": "ویراستاری و ترجمه خوب",
+      "gold": [
+        [
+          "translation",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-037",
+      "product_id": 142958,
+      "comment_id": 31211775,
+      "field": "advantages_raw",
+      "quote": "جلد ، کاغذ ،محتوا",
+      "gold": [
+        [
+          "print",
+          "positive"
+        ],
+        [
+          "content",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-038",
+      "product_id": 142958,
+      "comment_id": 30953819,
+      "field": "body_raw",
+      "quote": "کتاب جالبیه که راجب سختیاش گفته و ..",
+      "gold": [
+        [
+          "content",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-039",
+      "product_id": 4012333,
+      "comment_id": 54064836,
+      "field": "advantages_raw",
+      "quote": "خیلی خشک نمیکنه",
+      "gold": [
+        [
+          "hydration",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-040",
+      "product_id": 4012333,
+      "comment_id": 54124033,
+      "field": "advantages_raw",
+      "quote": "آبرسان",
+      "gold": [
+        [
+          "hydration",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-041",
+      "product_id": 4012333,
+      "comment_id": 54124033,
+      "field": "advantages_raw",
+      "quote": "بستن منافذ",
+      "gold": [
+        [
+          "oil_control",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-042",
+      "product_id": 4012333,
+      "comment_id": 54148295,
+      "field": "advantages_raw",
+      "quote": "رایحه خوب",
+      "gold": [
+        [
+          "scent",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-043",
+      "product_id": 4012333,
+      "comment_id": 54148295,
+      "field": "advantages_raw",
+      "quote": "مناسب پوست چرب",
+      "gold": [
+        [
+          "skin_type",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-044",
+      "product_id": 4012333,
+      "comment_id": 54070514,
+      "field": "body_raw",
+      "quote": "احساس سبکی بعد از استفاه عالیه",
+      "gold": [
+        [
+          "texture",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-045",
+      "product_id": 7745602,
+      "comment_id": 53447768,
+      "field": "advantages_raw",
+      "quote": "تعداد جیب های مناسب",
+      "gold": [
+        [
+          "capacity",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-046",
+      "product_id": 7745602,
+      "comment_id": 53447768,
+      "field": "disadvantages_raw",
+      "quote": "بند دوشی غیر استاندارد",
+      "gold": [
+        [
+          "strap",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-047",
+      "product_id": 7745602,
+      "comment_id": 53510310,
+      "field": "advantages_raw",
+      "quote": "زیپ محکم",
+      "gold": [
+        [
+          "zipper",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-048",
+      "product_id": 7745602,
+      "comment_id": 53510310,
+      "field": "advantages_raw",
+      "quote": "دوخت خوب و بادقت",
+      "gold": [
+        [
+          "stitching",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-049",
+      "product_id": 7745602,
+      "comment_id": 53501644,
+      "field": "disadvantages_raw",
+      "quote": "یک مقدار جای زیپ هاش کوچیک هستش",
+      "gold": [
+        [
+          "capacity",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-050",
+      "product_id": 5303761,
+      "comment_id": 39874565,
+      "field": "body_raw",
+      "quote": "بو و رنگ عالی و طعم بی نظیر",
+      "gold": [
+        [
+          "scent",
+          "positive"
+        ],
+        [
+          "color",
+          "positive"
+        ],
+        [
+          "taste",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-051",
+      "product_id": 5303761,
+      "comment_id": 42267788,
+      "field": "advantages_raw",
+      "quote": "خوش عطر",
+      "gold": [
+        [
+          "scent",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-052",
+      "product_id": 5303761,
+      "comment_id": 36558366,
+      "field": "disadvantages_raw",
+      "quote": "کیفیت نامناسب",
+      "gold": [
+        [
+          "quality",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-053",
+      "product_id": 5303761,
+      "comment_id": 47207527,
+      "field": "disadvantages_raw",
+      "quote": "پودر شده بود",
+      "gold": [
+        [
+          "food_texture",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-054",
+      "product_id": 2328532,
+      "comment_id": 25255832,
+      "field": "body_raw",
+      "quote": "سبکه ولی با فشاری که میاره گوشاتون زود خسته میشه ولی کیفیت صداش خوبه",
+      "gold": [
+        [
+          "weight",
+          "positive"
+        ],
+        [
+          "comfort",
+          "negative"
+        ],
+        [
+          "sound",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "ABSA-055",
+      "product_id": 2328532,
+      "comment_id": 24650223,
+      "field": "body_raw",
+      "quote": "ای کاش مثل سری ۴۰ و ۵۰ سیم‌هاش جدا میشدن",
+      "gold": []
+    },
+    {
+      "case_id": "ABSA-056",
+      "product_id": 2328532,
+      "comment_id": 41114901,
+      "field": "disadvantages_raw",
+      "quote": "سیمش فقط خیلی بلنده",
+      "gold": [
+        [
+          "connection",
+          "negative"
+        ]
+      ]
+    }
+  ]
+}

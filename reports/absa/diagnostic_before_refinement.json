@@ -1,0 +1,561 @@
+{
+  "note": "Observed first-pass metrics before generic rule refinements. This is an iteration on the same diagnostic examples, not an independent performance comparison.",
+  "random_body_audit": {
+    "product_count": 7,
+    "overall": {
+      "tp": 18,
+      "fp": 1,
+      "fn": 18,
+      "cases": 28,
+      "exact": 16,
+      "precision": 0.9474,
+      "recall": 0.5,
+      "f1": 0.6545
+    },
+    "categories": {
+      "books": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "cases": 4,
+        "exact": 2,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667
+      },
+      "electronics": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 2,
+        "cases": 4,
+        "exact": 3,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75
+      },
+      "wear": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 6,
+        "cases": 8,
+        "exact": 5,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667
+      },
+      "shoes": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 2,
+        "cases": 4,
+        "exact": 2,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75
+      },
+      "beauty": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "cases": 4,
+        "exact": 3,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667
+      },
+      "food": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 4,
+        "cases": 4,
+        "exact": 1,
+        "precision": 0.6667,
+        "recall": 0.3333,
+        "f1": 0.4444
+      }
+    },
+    "cases": [
+      {
+        "case_id": "H-01",
+        "product_id": 142958,
+        "comment_id": 38824628,
+        "expected": [
+          [
+            "appearance",
+            "positive"
+          ],
+          [
+            "translation",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "appearance",
+            "positive"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "case_id": "H-02",
+        "product_id": 142958,
+        "comment_id": 54244259,
+        "expected": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "H-03",
+        "product_id": 142958,
+        "comment_id": 34258605,
+        "expected": [
+          [
+            "content",
+            "positive"
+          ]
+        ],
+        "predicted": [],
+        "exact": false
+      },
+      {
+        "case_id": "H-04",
+        "product_id": 142958,
+        "comment_id": 52641150,
+        "expected": [],
+        "predicted": [],
+        "exact": true
+      },
+      {
+        "case_id": "H-05",
+        "product_id": 2328532,
+        "comment_id": 41644891,
+        "expected": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "H-06",
+        "product_id": 2328532,
+        "comment_id": 47034569,
+        "expected": [
+          [
+            "quality",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "quality",
+            "positive"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "H-07",
+        "product_id": 2328532,
+        "comment_id": 51424294,
+        "expected": [
+          [
+            "performance",
+            "negative"
+          ],
+          [
+            "performance",
+            "positive"
+          ]
+        ],
+        "predicted": [],
+        "exact": false
+      },
+      {
+        "case_id": "H-08",
+        "product_id": 2328532,
+        "comment_id": 46955868,
+        "expected": [
+          [
+            "quality",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "quality",
+            "positive"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "H-09",
+        "product_id": 2493420,
+        "comment_id": 40929016,
+        "expected": [
+          [
+            "appearance",
+            "positive"
+          ],
+          [
+            "delivery",
+            "positive"
+          ],
+          [
+            "match",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "appearance",
+            "positive"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "case_id": "H-10",
+        "product_id": 2493420,
+        "comment_id": 47168048,
+        "expected": [],
+        "predicted": [],
+        "exact": true
+      },
+      {
+        "case_id": "H-11",
+        "product_id": 2493420,
+        "comment_id": 31070384,
+        "expected": [
+          [
+            "material",
+            "positive"
+          ],
+          [
+            "size",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "material",
+            "positive"
+          ],
+          [
+            "size",
+            "positive"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "H-12",
+        "product_id": 2493420,
+        "comment_id": 30978277,
+        "expected": [
+          [
+            "material",
+            "negative"
+          ],
+          [
+            "quality",
+            "negative"
+          ],
+          [
+            "stitching",
+            "negative"
+          ]
+        ],
+        "predicted": [],
+        "exact": false
+      },
+      {
+        "case_id": "H-13",
+        "product_id": 3056743,
+        "comment_id": 53246628,
+        "expected": [
+          [
+            "color",
+            "negative"
+          ]
+        ],
+        "predicted": [],
+        "exact": false
+      },
+      {
+        "case_id": "H-14",
+        "product_id": 3056743,
+        "comment_id": 53051558,
+        "expected": [],
+        "predicted": [],
+        "exact": true
+      },
+      {
+        "case_id": "H-15",
+        "product_id": 3056743,
+        "comment_id": 54192367,
+        "expected": [
+          [
+            "comfort",
+            "positive"
+          ],
+          [
+            "material",
+            "positive"
+          ],
+          [
+            "softness",
+            "negative"
+          ]
+        ],
+        "predicted": [
+          [
+            "comfort",
+            "positive"
+          ],
+          [
+            "material",
+            "positive"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "case_id": "H-16",
+        "product_id": 3056743,
+        "comment_id": 52856899,
+        "expected": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "H-17",
+        "product_id": 4012333,
+        "comment_id": 54117253,
+        "expected": [
+          [
+            "freshness",
+            "positive"
+          ],
+          [
+            "price",
+            "positive"
+          ],
+          [
+            "quality",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "quality",
+            "positive"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "case_id": "H-18",
+        "product_id": 4012333,
+        "comment_id": 54263970,
+        "expected": [],
+        "predicted": [],
+        "exact": true
+      },
+      {
+        "case_id": "H-19",
+        "product_id": 4012333,
+        "comment_id": 54096129,
+        "expected": [],
+        "predicted": [],
+        "exact": true
+      },
+      {
+        "case_id": "H-20",
+        "product_id": 4012333,
+        "comment_id": 54221947,
+        "expected": [
+          [
+            "scent",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "scent",
+            "positive"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "H-21",
+        "product_id": 5303761,
+        "comment_id": 48038574,
+        "expected": [
+          [
+            "food_texture",
+            "negative"
+          ]
+        ],
+        "predicted": [],
+        "exact": false
+      },
+      {
+        "case_id": "H-22",
+        "product_id": 5303761,
+        "comment_id": 38354271,
+        "expected": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "H-23",
+        "product_id": 5303761,
+        "comment_id": 40358112,
+        "expected": [
+          [
+            "performance",
+            "negative"
+          ],
+          [
+            "performance",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "color",
+            "negative"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "case_id": "H-24",
+        "product_id": 5303761,
+        "comment_id": 49324855,
+        "expected": [
+          [
+            "authenticity",
+            "negative"
+          ],
+          [
+            "scent",
+            "negative"
+          ]
+        ],
+        "predicted": [
+          [
+            "authenticity",
+            "negative"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "case_id": "H-25",
+        "product_id": 7745602,
+        "comment_id": 53029724,
+        "expected": [
+          [
+            "strap",
+            "negative"
+          ]
+        ],
+        "predicted": [
+          [
+            "strap",
+            "negative"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "H-26",
+        "product_id": 7745602,
+        "comment_id": 54707263,
+        "expected": [
+          [
+            "appearance",
+            "positive"
+          ],
+          [
+            "capacity",
+            "negative"
+          ],
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "appearance",
+            "positive"
+          ],
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "case_id": "H-27",
+        "product_id": 7745602,
+        "comment_id": 53771341,
+        "expected": [],
+        "predicted": [],
+        "exact": true
+      },
+      {
+        "case_id": "H-28",
+        "product_id": 7745602,
+        "comment_id": 54125523,
+        "expected": [],
+        "predicted": [],
+        "exact": true
+      }
+    ]
+  }
+}

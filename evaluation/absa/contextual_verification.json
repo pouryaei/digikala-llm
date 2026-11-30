@@ -1,0 +1,339 @@
+{
+  "version": "1",
+  "note": "24 new random short body texts, three per eight deliberately held-out products, disjoint from previous annotations and user examples. Seed 442381; one manual annotation pass before running the final model. Small product-specific sample, not representative.",
+  "cases": [
+    {
+      "case_id": "CTX-001",
+      "product_id": 142958,
+      "comment_id": 44502972,
+      "field": "body_raw",
+      "quote": "کتاب در شگفت انگیز  پیشنهاد میشود :) ",
+      "gold": []
+    },
+    {
+      "case_id": "CTX-002",
+      "product_id": 142958,
+      "comment_id": 54235209,
+      "field": "body_raw",
+      "quote": "علاقه مند به مریلین باشید براتون کتاب جالبیه\nکل زندگی مریلین نیست اما حقایق زیادی متوجه میشید \n",
+      "gold": [
+        [
+          "content",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "CTX-003",
+      "product_id": 142958,
+      "comment_id": 45822087,
+      "field": "body_raw",
+      "quote": "کیفیت و محتوای عالیی🌟🤓",
+      "gold": [
+        [
+          "quality",
+          "positive"
+        ],
+        [
+          "content",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "CTX-004",
+      "product_id": 763293,
+      "comment_id": 8945926,
+      "field": "body_raw",
+      "quote": "من قبلا از بیرون این مداد رو گرفته بودم این سری هم همون رنگ رو میخواستم موجود نبو این رو گرفتم این رنگش هم خوشرنگه",
+      "gold": [
+        [
+          "color",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "CTX-005",
+      "product_id": 763293,
+      "comment_id": 9548880,
+      "field": "body_raw",
+      "quote": "کیفیتش خیلی خوبه ، پودری است پخش نمیشه ، خوب تراشیده میشه، این رنگش تقریبا برای رنگ ابروی بلوند مناسبه",
+      "gold": [
+        [
+          "quality",
+          "positive"
+        ],
+        [
+          "texture",
+          "positive"
+        ],
+        [
+          "color",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "CTX-006",
+      "product_id": 763293,
+      "comment_id": 16632400,
+      "field": "body_raw",
+      "quote": "درکل راضیم البته درمورد ریزش ابرو نمیتونم نظربدم ،تازه ازش استفاده میکنم اما رنگ ملایمه و تابلو نیست",
+      "gold": [
+        [
+          "color",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "CTX-007",
+      "product_id": 2328532,
+      "comment_id": 42188547,
+      "field": "body_raw",
+      "quote": "میشه شگفت انگیز بزارین:)",
+      "gold": []
+    },
+    {
+      "case_id": "CTX-008",
+      "product_id": 2328532,
+      "comment_id": 37596543,
+      "field": "body_raw",
+      "quote": "من اولین بار که برای تست موزیک گوش دادم باهاش تازه فهمیدم موسیقی ینی چی با تمام سلول هام حس میکردم ریتم آهنگ رو کیفیت خوبی داره برای شروع عالیه انتخاب خوبیه ",
+      "gold": [
+        [
+          "sound",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "CTX-009",
+      "product_id": 2328532,
+      "comment_id": 51931534,
+      "field": "body_raw",
+      "quote": "نویز کنسلینگ عالی، کیفیت عالی\nکلا هم قیمتش مناسبه و کاراییش",
+      "gold": [
+        [
+          "sound",
+          "positive"
+        ],
+        [
+          "quality",
+          "positive"
+        ],
+        [
+          "price",
+          "positive"
+        ],
+        [
+          "performance",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "CTX-010",
+      "product_id": 2493420,
+      "comment_id": 30479838,
+      "field": "body_raw",
+      "quote": "جنس نسبتا خوب . سایزبندی درست",
+      "gold": [
+        [
+          "material",
+          "positive"
+        ],
+        [
+          "size",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "CTX-011",
+      "product_id": 2493420,
+      "comment_id": 41982846,
+      "field": "body_raw",
+      "quote": "خوبه، با این قیمت ارزش خرید داره",
+      "gold": [
+        [
+          "price",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "CTX-012",
+      "product_id": 2493420,
+      "comment_id": 30568656,
+      "field": "body_raw",
+      "quote": "خیلی خوب بود برای پسر ده ساله ام گرفتم باید یک سایز بزرگ تر در نظر بگیرید",
+      "gold": [
+        [
+          "size",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "CTX-013",
+      "product_id": 3056743,
+      "comment_id": 52328205,
+      "field": "body_raw",
+      "quote": "کفش بسیار جنس بدی دارد\nو پشت کفش لبه ای دارد که بسیار آزار دهنده است \nو باعث شد پا من زخم بشود \nواقعا متاسفم ",
+      "gold": [
+        [
+          "material",
+          "negative"
+        ],
+        [
+          "comfort",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "CTX-014",
+      "product_id": 3056743,
+      "comment_id": 54699702,
+      "field": "body_raw",
+      "quote": "خیلی زود کثیف شد ولی بد نبود",
+      "gold": [
+        [
+          "cleaning",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "CTX-015",
+      "product_id": 3056743,
+      "comment_id": 53994342,
+      "field": "body_raw",
+      "quote": "نسبت به قیمت عالی بود",
+      "gold": [
+        [
+          "price",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "CTX-016",
+      "product_id": 4012333,
+      "comment_id": 54109300,
+      "field": "body_raw",
+      "quote": "تونر خوب با تخفیف مناسب ",
+      "gold": [
+        [
+          "price",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "CTX-017",
+      "product_id": 4012333,
+      "comment_id": 54088748,
+      "field": "body_raw",
+      "quote": "خیلی خوبه این برند. قیمت دیجی کالا هم عالی بود",
+      "gold": [
+        [
+          "price",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "CTX-018",
+      "product_id": 4012333,
+      "comment_id": 54347935,
+      "field": "body_raw",
+      "quote": "خیلیییییییییییییی راضیم",
+      "gold": []
+    },
+    {
+      "case_id": "CTX-019",
+      "product_id": 5303761,
+      "comment_id": 43875739,
+      "field": "body_raw",
+      "quote": "ب عنوان رنگ غذا کاربرد داره",
+      "gold": [
+        [
+          "performance",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "CTX-020",
+      "product_id": 5303761,
+      "comment_id": 49448607,
+      "field": "body_raw",
+      "quote": "عالی برای حلیم و جوجه و مرغ تپه نهاده",
+      "gold": [
+        [
+          "performance",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "CTX-021",
+      "product_id": 5303761,
+      "comment_id": 45328145,
+      "field": "body_raw",
+      "quote": "دارای عطر و رنگ مناسب",
+      "gold": [
+        [
+          "scent",
+          "positive"
+        ],
+        [
+          "color",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "CTX-022",
+      "product_id": 7745602,
+      "comment_id": 53287351,
+      "field": "body_raw",
+      "quote": "با توجه به قیمت مناسبش خوب هست",
+      "gold": [
+        [
+          "price",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "CTX-023",
+      "product_id": 7745602,
+      "comment_id": 54371971,
+      "field": "body_raw",
+      "quote": "همونی بود که میخواستم ممنون از دیجی کالا",
+      "gold": [
+        [
+          "match",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "CTX-024",
+      "product_id": 7745602,
+      "comment_id": 54381948,
+      "field": "body_raw",
+      "quote": "بسیار عالی و قیمت مناسب ",
+      "gold": [
+        [
+          "price",
+          "positive"
+        ]
+      ]
+    }
+  ]
+}

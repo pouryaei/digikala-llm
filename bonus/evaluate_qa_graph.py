@@ -48,7 +48,7 @@ def parity():
     # Warm up Python services and compile once; timed pairs alternate order.
     q0 = cases[0]["question"]
     p0 = cases[0]["product_id"]
-    run_rag_pipeline(q0, p0, source=Config.CATALOG_PATH, generation_mode="extractive", use_cache=False)
+    run_rag_pipeline(q0, p0, source=Config.CATALOG_PATH, generation_mode="extractive", use_cache=False, analysis_mode="legacy")
     runner.run(request(q0, p0), record=False)
     timings = {"core": [], "graph": []}
     checked = []
@@ -56,7 +56,7 @@ def parity():
         query, pid = case.get("question") or case["query"], case.get("product_id")
         paths = {
             "core": lambda: run_rag_pipeline(query, pid, source=Config.CATALOG_PATH,
-                                             generation_mode="extractive", use_cache=False),
+                                             generation_mode="extractive", use_cache=False, analysis_mode="legacy"),
             "graph": lambda: runner.run(request(query, pid), record=False)["result"],
         }
         results, durations = {}, {}

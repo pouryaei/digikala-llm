@@ -1,4 +1,4 @@
-"""Regression checks for the three-tab UI and its service contracts."""
+"""Regression checks for the six-tab UI and its service contracts."""
 
 import json
 import os
@@ -265,14 +265,15 @@ class UIAssemblyTests(unittest.TestCase):
         self.assertAlmostEqual(report["accuracy"], 0.7831333333333333)
         self.assertEqual(report["confusion_matrix"], [[1156,384,321],[391,1376,42],[1833,282,9215]])
 
-    def test_three_tabs_local_search_to_chat_and_history(self):
+    def test_main_tabs_local_search_to_chat_and_history(self):
         with patch("requests.request", side_effect=requests.ConnectionError):
             app = AppTest.from_file(APP, default_timeout=20).run()
             self.assertFalse(app.exception)
             labels = [tab.label for tab in app.tabs]
-            self.assertEqual([label for label in labels if label in (
-                "جست‌وجوی محصول", "دستیار تحلیلی کالا (RAG)", "داشبورد و پیش‌بینی رضایت")],
-                ["جست‌وجوی محصول", "دستیار تحلیلی کالا (RAG)", "داشبورد و پیش‌بینی رضایت"])
+            self.assertEqual(labels, [
+                "همراه خرید هوشمند", "جست‌وجو و کشف محصول", "مقایسهٔ محصولات",
+                "دستیار تحلیلی کالا (RAG)", "داشبورد و پیش‌بینی رضایت", "آزمایشگاه شواهد و امتیازی",
+            ])
             app.text_input(key="search_query").set_value("کفش مردانه")
             app.text_input(key="search_brand").set_value("آلفا")
             app.text_input(key="search_max_price").set_value("۲۰۰")

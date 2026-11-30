@@ -1,0 +1,99 @@
+{
+  "before": {
+    "actual_product_quality": {
+      "positive_count": 27,
+      "negative_count": 1,
+      "mixed_count": 1,
+      "unknown_count": 3,
+      "user_review_positive": true,
+      "user_review_negative": true
+    },
+    "developer_sets": {
+      "annotated_statements.json": {
+        "tp": 59,
+        "fp": 2,
+        "fn": 3,
+        "cases": 56,
+        "exact": 52,
+        "precision": 0.9672,
+        "recall": 0.9516,
+        "f1": 0.9593
+      },
+      "random_review_audit.json": {
+        "tp": 30,
+        "fp": 1,
+        "fn": 6,
+        "cases": 28,
+        "exact": 24,
+        "precision": 0.9677,
+        "recall": 0.8333,
+        "f1": 0.8955
+      },
+      "random_review_verification.json": {
+        "tp": 8,
+        "fp": 4,
+        "fn": 19,
+        "cases": 21,
+        "exact": 6,
+        "precision": 0.6667,
+        "recall": 0.2963,
+        "f1": 0.4103
+      }
+    }
+  },
+  "after": {
+    "actual_product_quality": {
+      "positive_count": 27,
+      "negative_count": 0,
+      "mixed_count": 0,
+      "unknown_count": 3,
+      "user_review_positive": true,
+      "user_review_negative": false
+    },
+    "developer_sets": {
+      "annotated_statements.json": {
+        "tp": 59,
+        "fp": 2,
+        "fn": 3,
+        "cases": 56,
+        "exact": 52,
+        "precision": 0.9672,
+        "recall": 0.9516,
+        "f1": 0.9593
+      },
+      "random_review_audit.json": {
+        "tp": 30,
+        "fp": 1,
+        "fn": 6,
+        "cases": 28,
+        "exact": 24,
+        "precision": 0.9677,
+        "recall": 0.8333,
+        "f1": 0.8955
+      },
+      "random_review_verification.json": {
+        "tp": 8,
+        "fp": 4,
+        "fn": 19,
+        "cases": 21,
+        "exact": 6,
+        "precision": 0.6667,
+        "recall": 0.2963,
+        "f1": 0.4103
+      }
+    }
+  },
+  "product_id": 763293,
+  "comment_id": 6885596,
+  "product_reviews": 172,
+  "absa_version": "absa-fa-v2-negation",
+  "tests": {
+    "full": 283,
+    "new_negation": 40,
+    "subtests": 11,
+    "warnings": 7
+  },
+  "readiness": "PASS | 100,000 products | 1,874,457 reviews | Python 3.12.14 | XGBoost 3.4.1 | LangGraph | ABSA | Streamlit 1.67.0",
+  "live_api_calls": 0,
+  "note": "Prior benchmark sets reused; not independent new semantic evaluation."
+}

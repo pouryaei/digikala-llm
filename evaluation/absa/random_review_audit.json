@@ -1,0 +1,395 @@
+{
+  "version": "1",
+  "note": "Seeded diagnostic sample: four short body_raw texts per product among seven development products, disjoint IDs, length 12–160, seed 21137. Manual labels assigned before predictions. Errors were then inspected to refine generic Persian language rules. Final scores on this diagnostic set are NOT independent.",
+  "cases": [
+    {
+      "case_id": "H-01",
+      "product_id": 142958,
+      "comment_id": 38824628,
+      "field": "body_raw",
+      "quote": "خیلی خوب نوشته بود\nهمه چیز عالی\nجلد قشنگم داشت\nپیشنهاد میشه",
+      "gold": [
+        [
+          "translation",
+          "positive"
+        ],
+        [
+          "appearance",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "H-02",
+      "product_id": 142958,
+      "comment_id": 54244259,
+      "field": "body_raw",
+      "quote": "خیلی کتاب خوبیه و نسبت به قیمت می ارزه جلد کتاب جلد سخته و توی تخفیف به صرفه ست",
+      "gold": [
+        [
+          "price",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "H-03",
+      "product_id": 142958,
+      "comment_id": 34258605,
+      "field": "body_raw",
+      "quote": "خیلی داستان جالبی از زندگیش رو بیان کرده بود توصیه میکنم بخرید",
+      "gold": [
+        [
+          "content",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "H-04",
+      "product_id": 142958,
+      "comment_id": 52641150,
+      "field": "body_raw",
+      "quote": "بخرید بخونید و لذتشو ببرید البته کنارتون حتما باید یک فنجان قهوه باشه😍",
+      "gold": []
+    },
+    {
+      "case_id": "H-05",
+      "product_id": 2328532,
+      "comment_id": 41644891,
+      "field": "body_raw",
+      "quote": "واقعا تو این رنج قیمت بسیار هدفون عالی هست",
+      "gold": [
+        [
+          "price",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "H-06",
+      "product_id": 2328532,
+      "comment_id": 47034569,
+      "field": "body_raw",
+      "quote": "کیفیت خوب بود",
+      "gold": [
+        [
+          "quality",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "H-07",
+      "product_id": 2328532,
+      "comment_id": 51424294,
+      "field": "body_raw",
+      "quote": "توجه کنید این هدفون با کارت صدا جوابه بدون کارت صدا از یه هدفون که تو مترو می فروشن پایین تره",
+      "gold": [
+        [
+          "performance",
+          "positive"
+        ],
+        [
+          "performance",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "H-08",
+      "product_id": 2328532,
+      "comment_id": 46955868,
+      "field": "body_raw",
+      "quote": "یه هدفون مانیتورینگ با کیفیت ",
+      "gold": [
+        [
+          "quality",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "H-09",
+      "product_id": 2493420,
+      "comment_id": 40929016,
+      "field": "body_raw",
+      "quote": "سالم و قشنگ اندازه ی مورد نطر را فرستادند",
+      "gold": [
+        [
+          "appearance",
+          "positive"
+        ],
+        [
+          "match",
+          "positive"
+        ],
+        [
+          "delivery",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "H-10",
+      "product_id": 2493420,
+      "comment_id": 47168048,
+      "field": "body_raw",
+      "quote": "خوب بود بد نبود",
+      "gold": []
+    },
+    {
+      "case_id": "H-11",
+      "product_id": 2493420,
+      "comment_id": 31070384,
+      "field": "body_raw",
+      "quote": "جنس و سایزش عالی",
+      "gold": [
+        [
+          "material",
+          "positive"
+        ],
+        [
+          "size",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "H-12",
+      "product_id": 2493420,
+      "comment_id": 30978277,
+      "field": "body_raw",
+      "quote": "من قبلاً از این هودی گرفتم، کیفیت قبل رو نداشت.\nجنس و دوختش مورد پسندم نبود",
+      "gold": [
+        [
+          "quality",
+          "negative"
+        ],
+        [
+          "material",
+          "negative"
+        ],
+        [
+          "stitching",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "H-13",
+      "product_id": 3056743,
+      "comment_id": 53246628,
+      "field": "body_raw",
+      "quote": "خوب بود، فقط سفید نیست، تقریبا شیری رنگ هست",
+      "gold": [
+        [
+          "color",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "H-14",
+      "product_id": 3056743,
+      "comment_id": 53051558,
+      "field": "body_raw",
+      "quote": "از نظرمن بخرید",
+      "gold": []
+    },
+    {
+      "case_id": "H-15",
+      "product_id": 3056743,
+      "comment_id": 54192367,
+      "field": "body_raw",
+      "quote": "حرف نداره اولش یکم صفته ولی باهاش راه برید عادت کنید درست میشه جنسش حرف نداره  و پاخورش عالیه",
+      "gold": [
+        [
+          "softness",
+          "negative"
+        ],
+        [
+          "material",
+          "positive"
+        ],
+        [
+          "comfort",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "H-16",
+      "product_id": 3056743,
+      "comment_id": 52856899,
+      "field": "body_raw",
+      "quote": "کفش خیلی خوبیه نسبت بیه قیمتش",
+      "gold": [
+        [
+          "price",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "H-17",
+      "product_id": 4012333,
+      "comment_id": 54117253,
+      "field": "body_raw",
+      "quote": "قیمت و تاریخ و کیفیت محصول مناسب بود و راضی هستم",
+      "gold": [
+        [
+          "price",
+          "positive"
+        ],
+        [
+          "freshness",
+          "positive"
+        ],
+        [
+          "quality",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "H-18",
+      "product_id": 4012333,
+      "comment_id": 54263970,
+      "field": "body_raw",
+      "quote": "تونر خوبیه 👍👍",
+      "gold": []
+    },
+    {
+      "case_id": "H-19",
+      "product_id": 4012333,
+      "comment_id": 54096129,
+      "field": "body_raw",
+      "quote": "در کل بد نیست",
+      "gold": []
+    },
+    {
+      "case_id": "H-20",
+      "product_id": 4012333,
+      "comment_id": 54221947,
+      "field": "body_raw",
+      "quote": "بوی خیلی خوبی داره و بعد از شست و شو باید استفاده کرد",
+      "gold": [
+        [
+          "scent",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "H-21",
+      "product_id": 5303761,
+      "comment_id": 48038574,
+      "field": "body_raw",
+      "quote": "تمام زعفرانهایی که به من تحویل داده شده بود پودر شده بودن انگار انتهای بار مونده بودن و نابود بودن",
+      "gold": [
+        [
+          "food_texture",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "H-22",
+      "product_id": 5303761,
+      "comment_id": 38354271,
+      "field": "body_raw",
+      "quote": "نسبت به قیمت مناسب",
+      "gold": [
+        [
+          "price",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "H-23",
+      "product_id": 5303761,
+      "comment_id": 40358112,
+      "field": "body_raw",
+      "quote": "واسه رنگ کباب کوبیده مرغ اصلا خوب نیست واسه برنج بیشتر شبیه رنگ برنج میمونه  فقط واسه چای خوبه نخریدن  بهتر از خرید کردن هست اگر قیمتش وسوسه کننده براتون نباشه",
+      "gold": [
+        [
+          "performance",
+          "negative"
+        ],
+        [
+          "performance",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "case_id": "H-24",
+      "product_id": 5303761,
+      "comment_id": 49324855,
+      "field": "body_raw",
+      "quote": "بو که نداشت. رنگشم حتما شیمیایی و تقلبیه",
+      "gold": [
+        [
+          "scent",
+          "negative"
+        ],
+        [
+          "authenticity",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "H-25",
+      "product_id": 7745602,
+      "comment_id": 53029724,
+      "field": "body_raw",
+      "quote": "فقط بندش خوب نیست",
+      "gold": [
+        [
+          "strap",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "H-26",
+      "product_id": 7745602,
+      "comment_id": 54707263,
+      "field": "body_raw",
+      "quote": "برای همسرم سفارش دادم. نسبت به قیمتش خوب و زیباست. فقط متاسفانه جای کمی داخلش داره",
+      "gold": [
+        [
+          "price",
+          "positive"
+        ],
+        [
+          "appearance",
+          "positive"
+        ],
+        [
+          "capacity",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "case_id": "H-27",
+      "product_id": 7745602,
+      "comment_id": 53771341,
+      "field": "body_raw",
+      "quote": "همسرم ازش راضیه",
+      "gold": []
+    },
+    {
+      "case_id": "H-28",
+      "product_id": 7745602,
+      "comment_id": 54125523,
+      "field": "body_raw",
+      "quote": "سلام ممنون از دیجی کالا",
+      "gold": []
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import importlib.util
+from html import escape
 import json
 import os
 from pathlib import Path
@@ -97,6 +98,7 @@ POLICY_TEXT = {
     "missing_or_insufficient_evidence": "برای این محصول و سؤال، شاهد مرتبط کافی پیدا نشد.",
     "requested_facets_uncovered": "برای بعضی معیارهای سؤال شاهد انتخاب نشده؛ فقط یافته‌های موجود نمایش داده می‌شوند.",
     "simple_question_local_answer_sufficient": "پاسخ مستقیم از داده کافی است؛ مدل فراخوانی نشد.",
+    "absa_contextual_synthesis": "مدل فقط برای اولویت‌بندی یافته‌های مستند ABSA و تفسیر جداگانهٔ اشاره‌های مبهم استفاده می‌شود.",
     "too_few_distinct_witnesses": "برای جمع‌بندی مدل دست‌کم دو نظر مستقل لازم است.",
     "explicit_opt_in_complex_grounded_synthesis": "شواهد کافی و چند معیار یا درخواست جمع‌بندی؛ استفاده از مدل مجاز است.",
     "group_key_unavailable": "این سؤال واجد شرایط جمع‌بندی است، اما کلید گروه تنظیم نشده است.",
@@ -174,7 +176,7 @@ def trace_view(trace):
         st.caption("شناسه برای جست‌وجو در Langfuse (دریافت توسط سرور هنوز تأیید نشده):")
         st.code(trace["langfuse_trace_id"], language=None)
     if trace.get("local_trace_saved") is False:
-        st.warning("پاسخ آماده است، اما ثبت تاریخچهٔ محلی ناموفق بود.")
+        st.caption("پاسخ آماده است، اما ثبت تاریخچهٔ محلی ناموفق بود.")
     professional_trace(trace)
     with st.expander("گراف و زمان واقعی هر گره",expanded=True):
         draw_graph(trace)
@@ -192,6 +194,10 @@ def show_result(result,route,open_review=None):
         show_products(result.get("items",[]),"router_result",open_review)
     elif route=="qa":
         st.write(result.get("answer") or result.get("reason") or "برای پاسخ شواهد کافی نیست.")
+        if "absa" in result:
+            from absa_ui import render_absa_details
+            render_absa_details(result)
+            return
         missing = [face["theme"] for face in result.get("facet_coverage", []) if not face.get("evidence_ids")]
         if missing:
             st.info("برای این موضوع‌ها در شواهد انتخاب‌شده شاهد مستقیم نداریم: " + "، ".join(missing))
@@ -263,7 +269,7 @@ def router_panel(open_review=None):
             with st.spinner("در حال اجرای گره‌های انتخاب‌شده..."):
                 st.session_state["bonus_router_result"]=ProfessionalWorkflow(cache=st.session_state["professional_session_cache"]).run(
                     {"query":q,"intent":mode,"product_ids":parsed,"category":cat.strip() or None,
-                     "retrieval_mode":"auto","use_cache":cache,"allow_llm":live})
+                     "retrieval_mode":"auto","use_cache":cache,"allow_llm":live,"review_analysis_mode":"contextual"})
         except Exception as e:st.error(f"درخواست اجرا نشد: {type(e).__name__}. داده یا تنظیمات را بررسی کنید.")
     entry=st.session_state.get("bonus_router_result")
     if entry:
@@ -528,22 +534,145 @@ def model_panel():
             st.json(chosen)
 
 
+
+_LAB_STYLE = """
+<style>
+/* Only the evidence lab: preserve warning text, without a yellow alert card. */
+.st-key-forouhar_evidence_lab [data-testid="stAlertContainer"]:has(> [data-testid="stAlertContentWarning"]) {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    color: var(--muted, #52617b) !important;
+}
+.st-key-forouhar_evidence_lab [data-testid="stAlertContentWarning"] {
+    padding: 0 !important;
+    background: transparent !important;
+    color: var(--muted, #52617b) !important;
+}
+.st-key-forouhar_evidence_lab [data-testid="stAlertContentWarning"] [data-testid="stAlertDynamicIcon"] {
+    display: none !important;
+}
+.st-key-forouhar_evidence_lab [data-testid="stAlertContentWarning"] [data-testid="stMarkdownContainer"] {
+    width: 100% !important;
+    color: inherit !important;
+}
+.st-key-forouhar_evidence_lab [data-testid="stAlertContentWarning"] p {
+    color: inherit !important;
+    font-size: .875rem !important;
+    margin: 0 !important;
+    line-height: 1.65;
+}
+/* Only the human evaluation panel; all other typography stays unchanged. */
+.st-key-forouhar_human_panel {
+    direction: rtl;
+    text-align: right;
+    font-family: var(--font-fa, Tahoma, "Segoe UI", sans-serif);
+}
+.st-key-forouhar_human_panel .forouhar-human-copy {
+    direction: rtl;
+    text-align: right;
+    font-family: var(--font-fa, Tahoma, "Segoe UI", sans-serif);
+    font-size: .95rem;
+    font-weight: 400;
+    line-height: 1.8;
+    color: var(--ink, #172b50);
+    overflow-wrap: anywhere;
+}
+.st-key-forouhar_human_panel .forouhar-human-label {
+    font-size: .95rem;
+    font-weight: 600;
+    margin: 0 0 .24rem;
+}
+.st-key-forouhar_human_panel .forouhar-human-text {
+    white-space: pre-wrap;
+    unicode-bidi: plaintext;
+    text-align: right;
+    font-size: inherit;
+    line-height: inherit;
+}
+.st-key-forouhar_human_panel [data-testid="stMarkdownContainer"] :is(h1, h2, h3, h4, h5, h6, p, li) {
+    direction: rtl;
+    text-align: right;
+    font-size: .95rem !important;
+    line-height: 1.8 !important;
+    overflow-wrap: anywhere;
+}
+.st-key-forouhar_human_panel [data-testid="stMarkdownContainer"] :is(h1, h2, h3, h4, h5, h6) {
+    font-weight: 600;
+    padding: .25rem 0;
+    margin: 0 0 .25rem;
+}
+.st-key-forouhar_human_panel [data-testid="stMarkdownContainer"] :is(ul, ol) {
+    direction: rtl;
+    padding-inline-start: 1.5rem;
+    padding-inline-end: 0;
+    margin-block: .3rem;
+}
+.st-key-forouhar_human_panel [data-testid="stHeading"] h3 {
+    font-size: 1.2rem !important;
+}
+.st-key-forouhar_human_panel [data-testid="stMetricValue"],
+.st-key-forouhar_human_panel [data-testid="stMetricValue"] > div {
+    font-size: 1.15rem !important;
+}
+.st-key-forouhar_human_panel [data-testid="stWidgetLabel"] p,
+.st-key-forouhar_human_panel [data-testid="stExpander"] summary p {
+    font-size: .95rem !important;
+}
+.st-key-forouhar_human_panel [data-testid="stTextInput"] input,
+.st-key-forouhar_human_panel [data-testid="stTextArea"] textarea {
+    direction: rtl;
+    text-align: right;
+    font-family: var(--font-fa, Tahoma, "Segoe UI", sans-serif);
+    font-size: .95rem !important;
+}
+</style>
+"""
+
+
+def _human_text(value, label=None, *, comment_id=None):
+    """Render literal review/evaluation text, not potentially oversized Markdown."""
+    if isinstance(value, (list, tuple)):
+        value = "\n".join(str(v) for v in value)
+    heading = ""
+    if label is not None or comment_id is not None:
+        title = escape(str(label or "نظر"))
+        if comment_id is not None:
+            title += ' <bdi dir="ltr">' + escape(str(comment_id)) + '</bdi>'
+        heading = '<div class="forouhar-human-label">' + title + '</div>'
+    body = ('<div class="forouhar-human-text">' + escape(str(value)) + '</div>') if value not in (None, "") else ""
+    st.html('<div class="forouhar-human-copy" lang="fa" dir="rtl">' + heading + body + '</div>')
+
+
 def human_panel():
+    with st.container(key="forouhar_human_panel"):
+        _human_panel_content()
+
+
+def _human_panel_content():
     from bonus.human_review import cases,display_case,submit,agreement,export_csv
     st.subheader("ارزیابی انسانی مستقل")
     st.caption("قبل از ثبت نمره، نمرات دستیار نمایش داده نمی‌شوند. داور باید سؤال، جواب، شواهد و منبع را بخواند.")
     options={r["case_id"]:r for r in cases()}
     selected=st.selectbox("نمونه ثابت ارزیابی",list(options),format_func=lambda x:x+" · "+options[x]["product_title"],key="bonus_human_case")
     data=display_case(options[selected])
-    st.markdown("**پرسش**");st.write(data["question"])
-    st.markdown("**پاسخ واقعی سیستم**");st.write(data["answer"])
+    _human_text(data["question"], "پرسش")
+    _human_text(None, "پاسخ واقعی سیستم")
+    # Keep headings, lists and emphasis in the generated answer, but render
+    # their size consistently with normal body text through scoped CSS.
+    st.markdown(str(data["answer"] or ""), unsafe_allow_html=False)
     with st.expander("شناسه و متن شواهد انتخاب‌شده",expanded=True):
-        for e in data["evidence"]:st.write(f"نظر {e['comment_id']}: {e['text']}")
+        for e in data["evidence"]:
+            _human_text(e["text"], comment_id=e["comment_id"])
     with st.expander("نظرهای واقعی منبع این محصول"):
+        fields = (("title", "عنوان"), ("body", "متن نظر"),
+                  ("advantages", "مزایا"), ("disadvantages", "معایب"))
         for row in data["source_reviews"]:
-            st.markdown(f"**نظر {row['comment_id']}**")
-            for k in ("title","body","advantages","disadvantages"):
-                if row.get(k):st.write(row[k])
+            _human_text("", comment_id=row["comment_id"])
+            for k, label in fields:
+                if row.get(k):
+                    _human_text(row[k], label)
     with st.form("bonus_human_form_"+selected):
         alias=st.text_input("شناسه مستعار داور")
         quality=st.radio("کیفیت پاسخ", [0,1,2],index=None,format_func=lambda x:{0:"۰ - نامناسب",1:"۱ - ناقص",2:"۲ - کامل"}[x],horizontal=True)
@@ -559,9 +688,12 @@ def human_panel():
     c2.metric("پوشش نمونه‌ها",f"{a['unique_cases']} / {a['total_cases']}")
     c3.metric("تعداد داور",a["reviewers"])
     if a["human_submissions"]:
-        st.write({"توافق کیفیت":pct(a["quality_exact"]),"توافق شواهد":pct(a["grounding_exact"]),
-                  "Weighted Kappa کیفیت":a["quality_weighted_kappa"],"Weighted Kappa شواهد":a["grounding_weighted_kappa"]})
-    else:st.warning("هنوز داوری انسانی واقعی ثبت نشده؛ نتیجه انسانی ادعا نمی‌شود.")
+        for label, value in (("توافق کیفیت", pct(a["quality_exact"])),
+                             ("توافق شواهد", pct(a["grounding_exact"])),
+                             ("Weighted Kappa کیفیت", a["quality_weighted_kappa"]),
+                             ("Weighted Kappa شواهد", a["grounding_weighted_kappa"])):
+            _human_text(value, label)
+    else:st.caption("هنوز داوری انسانی واقعی ثبت نشده؛ نتیجه انسانی ادعا نمی‌شود.")
     st.download_button("دریافت CSV داوری‌ها",export_csv(),"human_reviews.csv","text/csv")
 
 
@@ -597,32 +729,16 @@ def gap_panel(open_review=None):
             for e in item.get("evidence",[]):st.write(f"نظر {e['comment_id']}: {e['text']}")
             if open_review is not None:
                 st.button("بررسی کامل نظرها",key="gap_"+str(item["product_id"]),on_click=open_review,args=(item["product_id"],item["title"]))
-    st.warning("تأیید منتور و اعتبارسنجی سودمندی مدیریتی هنوز لازم است؛ پرچم به معنی اثبات نقص کالا نیست.")
-
-
-def defense_panel():
-    st.subheader("مستندات دفاع و فایل‌های ارزیابی")
-    file=REPORT/"defense_fa.md"
-    if file.is_file():st.markdown(file.read_text(encoding="utf8"))
-    for name in ("retrieval.json","adaptation.json","hyperparameter_search/report.json",
-                 "hyperparameter_search/trials.csv","router_cache.json","qa_graph_ab.json","professional_policy.json","quality_gap.json"):
-        p=REPORT/name
-        if p.is_file():
-            mime="text/csv" if p.suffix==".csv" else "application/json"
-            st.download_button(name,p.read_bytes(),p.name,mime,key="defense_"+name)
-
-    for name,mime in (("report.json","application/json"),("trials.csv","text/csv")):
-        p=ROOT/"m2_outputs/xgboost"/name
-        if p.is_file():
-            st.download_button(f"XGBoost: {name}",p.read_bytes(),f"xgboost_{name}",mime,key="defense_xgb_"+name)
-
-    for name,mime in (("report.json","application/json"),("model_comparison.csv","text/csv")):
-        p=ROOT/"reports/final_model"/name
-        if p.is_file():
-            st.download_button("مدل نهایی: "+name,p.read_bytes(),f"final_{name}",mime,key="defense_final_"+name)
+    st.caption("تأیید منتور و اعتبارسنجی سودمندی مدیریتی هنوز لازم است؛ پرچم به معنی اثبات نقص کالا نیست.")
 
 
 def render_bonus(open_review=None):
+    with st.container(key="forouhar_evidence_lab"):
+        st.html(_LAB_STYLE)
+        _render_bonus_content(open_review)
+
+
+def _render_bonus_content(open_review=None):
     st.header("آزمایشگاه شواهد و امکانات امتیازی")
     st.caption("داده و قابلیت‌های اصلی حفظ شده‌اند؛ مدل فعال پیش‌بینی Head Fine-tuning مدل LR است. این بخش نتایج آزمایش‌ها و مسیر تصمیم را نمایش می‌دهد.")
     r=report("retrieval");m=report("adaptation")
@@ -632,9 +748,11 @@ def render_bonus(open_review=None):
         c1.metric("Hit@5 غلط تایپی",pct(p1),f"{100*(p1-p0):+.1f} pp")
         c2.metric("Macro F1 بهترین مدل",pct(m["test"]["adapted"]["macro_f1"]),f"{100*m['test']['delta_macro_f1']:+.2f} pp")
         c3.metric("دامنه اجرا","۱۰۰٬۰۰۰ محصول")
-    names=("مسیریاب و مانیتورینگ","مقایسه بازیابی","مدل و آموزش تکمیلی","ارزیابی انسانی","تحلیل جدید","دفاع و گزارش")
+    names=("مسیریاب و مانیتورینگ","مقایسه بازیابی","مدل و آموزش تکمیلی","ارزیابی انسانی","تحلیل جدید")
+    if st.session_state.get("bonus_lab_tabs") == "دفاع و گزارش":
+        st.session_state["bonus_lab_tabs"] = names[0]
     tabs=st.tabs(names,key="bonus_lab_tabs",on_change="rerun")
-    functions=(lambda:router_panel(open_review),lambda:retrieval_panel(open_review),model_panel,human_panel,lambda:gap_panel(open_review),defense_panel)
+    functions=(lambda:router_panel(open_review),lambda:retrieval_panel(open_review),model_panel,human_panel,lambda:gap_panel(open_review))
     for tab,fn in zip(tabs,functions):
         if tab.open:
             with tab:

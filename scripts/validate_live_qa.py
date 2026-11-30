@@ -33,7 +33,7 @@ def scoped_quotes(result, source):
 def smoke(product_id, question, *, live=False, input_rate=None, output_rate=None):
     source = Config.CATALOG_PATH
     offline = run_rag_pipeline(question, product_id, source=source, generation_mode="extractive",
-                               use_cache=False)
+                               use_cache=False, analysis_mode="legacy")
     checked = offline["status"] == "answered" and scoped_quotes(offline, source)
     report = {"product_id": product_id, "question": question, "offline_pass": checked,
               "offline": offline, "live_requested": live, "live_verified": False,
@@ -61,7 +61,7 @@ def smoke(product_id, question, *, live=False, input_rate=None, output_rate=None
         report["status"] = "SDK_OR_PROVIDER_UNAVAILABLE"
         return report
     generated = run_rag_pipeline(question, product_id, source=source, generation_mode="llm",
-                                 llm=llm, use_cache=False)
+                                 llm=llm, use_cache=False, analysis_mode="legacy")
     meta = generated["meta"]
     passed = (generated["answer_mode"] == "grounded" and meta.get("generation_mode") == "llm"
               and meta.get("api_calls", 0) > 0 and scoped_quotes(generated, source))

@@ -123,7 +123,7 @@ def resolve_rag_product(query, product_id=None, *, search_mode="bm25"):
 
 
 def run_rag_pipeline(user_query, product_id=None, *, source=None, search_mode="bm25",
-                     generation_mode=None, llm=None, top_k=8, use_cache=True):
+                     generation_mode=None, llm=None, top_k=8, use_cache=True, analysis_mode="contextual"):
     """Run one QA request. A product ID may be passed, selected or resolved."""
     started = perf_counter()
     query = _question(user_query)
@@ -135,7 +135,8 @@ def run_rag_pipeline(user_query, product_id=None, *, source=None, search_mode="b
     if unresolved is not None:
         return unresolved
     result = ask_reviews(pid, query, source=source, top_k=top_k, generation_mode=generation_mode,
-                         llm=llm, use_cache=use_cache, product_title=product["title_fa"] if product else None)
+                         llm=llm, use_cache=use_cache, product_title=product["title_fa"] if product else None,
+                         product=product, analysis_mode=analysis_mode)
     result["product"] = product
     result["product_resolution"] = resolved
     result["status"] = "answered" if result["answer"] is not None else "insufficient_evidence"

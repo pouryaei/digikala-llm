@@ -115,7 +115,7 @@ def answer_product_question(product_id, question, *, comments_path=None, top_k=8
     """Adapter for the previous M4 UI: answer is still a structured dictionary."""
     from .rag import run_rag_pipeline
     result = run_rag_pipeline(question, product_id, source=comments_path, top_k=top_k,
-                              llm=getattr(service, "llm", service))
+                              llm=getattr(service, "llm", service), analysis_mode="legacy")
     sources = result["evidence"]
     meta = dict(result["meta"])
     meta.setdefault("calls", meta.get("api_calls", 0))

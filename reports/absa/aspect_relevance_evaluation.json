@@ -1,0 +1,180 @@
+{
+  "comparison": "Exact previous Contextual ABSA release vs aspect-relevance patch, same trained weights; real review tests, no live API",
+  "model_weights_unchanged": true,
+  "product_id": 763293,
+  "reviews": 172,
+  "previous_freshness": [
+    {
+      "comment_id": 2104287,
+      "polarity": "positive",
+      "quote": "تازه من پوستم خیلی چربه"
+    },
+    {
+      "comment_id": 10887909,
+      "polarity": "unknown",
+      "quote": "خوشرنگه تاریخ انقضاشم بالاست خوشبختانه روان کشیده میشه"
+    },
+    {
+      "comment_id": 16632400,
+      "polarity": "positive",
+      "quote": "تازه ازش استفاده میکنم"
+    }
+  ],
+  "current_freshness": [
+    {
+      "comment_id": 10887909,
+      "polarity": "unknown",
+      "quote": "خوشرنگه تاریخ انقضاشم بالاست خوشبختانه روان کشیده میشه"
+    }
+  ],
+  "prior_real_regressions": {
+    "comparative_reference_not_negative": true,
+    "comparative_reference_not_price": true,
+    "actual_lower_price_positive": true,
+    "previous_brand_fake_not_ascribed": true,
+    "negated_fault_positive": true,
+    "overall_praise_preserved": true
+  },
+  "benchmarks": {
+    "existing_dev": {
+      "before": {
+        "tp": 59,
+        "fp": 2,
+        "fn": 3,
+        "cases": 56,
+        "exact": 52,
+        "precision": 0.9672,
+        "recall": 0.9516,
+        "f1": 0.9593
+      },
+      "after": {
+        "tp": 59,
+        "fp": 2,
+        "fn": 3,
+        "cases": 56,
+        "exact": 52,
+        "precision": 0.9672,
+        "recall": 0.9516,
+        "f1": 0.9593
+      }
+    },
+    "existing_diagnostic": {
+      "before": {
+        "tp": 29,
+        "fp": 1,
+        "fn": 7,
+        "cases": 28,
+        "exact": 23,
+        "precision": 0.9667,
+        "recall": 0.8056,
+        "f1": 0.8788
+      },
+      "after": {
+        "tp": 29,
+        "fp": 1,
+        "fn": 7,
+        "cases": 28,
+        "exact": 23,
+        "precision": 0.9667,
+        "recall": 0.8056,
+        "f1": 0.8788
+      }
+    },
+    "old_verification_reused": {
+      "before": {
+        "tp": 10,
+        "fp": 4,
+        "fn": 17,
+        "cases": 21,
+        "exact": 8,
+        "precision": 0.7143,
+        "recall": 0.3704,
+        "f1": 0.4878
+      },
+      "after": {
+        "tp": 10,
+        "fp": 3,
+        "fn": 17,
+        "cases": 21,
+        "exact": 9,
+        "precision": 0.7692,
+        "recall": 0.3704,
+        "f1": 0.5
+      }
+    },
+    "new_small_verification": {
+      "before": {
+        "tp": 20,
+        "fp": 3,
+        "fn": 10,
+        "cases": 24,
+        "exact": 14,
+        "precision": 0.8696,
+        "recall": 0.6667,
+        "f1": 0.7547
+      },
+      "after": {
+        "tp": 20,
+        "fp": 2,
+        "fn": 10,
+        "cases": 24,
+        "exact": 14,
+        "precision": 0.9091,
+        "recall": 0.6667,
+        "f1": 0.7692
+      }
+    }
+  },
+  "model_stats": {
+    "local_candidate_count": 217,
+    "transformer_evaluated": 217,
+    "unmapped_clauses": 85,
+    "speculative_or_uncertain": 5,
+    "no_clear_aspect_polarity": 67,
+    "excluded_other_target": 4,
+    "transformer_confirmed": 96,
+    "lexical_context_fallback": 40,
+    "target_scope_comparison": 1,
+    "transformer_implicit_evaluated": 92,
+    "transformer_available": true,
+    "model_kind": "trained_from_scratch_aspect_conditioned_transformer",
+    "model_fingerprint": "24190632b8fe80f3153cd229782c17b3c5f0fc51f29e2b28efa7efde78c44f8b",
+    "threshold": 0.9,
+    "llm_reviewed_units": 0,
+    "llm_counted_mentions": 0,
+    "remote_status": "not_requested",
+    "unresolved_units": 166,
+    "remote_candidates": 2,
+    "overall_comparison_count": 1
+  },
+  "live_api_calls": 0,
+  "notes": "Development and small verification sets reused; not a new independent estimate of generalization.",
+  "tests": {
+    "passed": 350,
+    "new_tests": 50,
+    "subtests_passed": 11,
+    "failures": 0,
+    "warnings": 7,
+    "duration_seconds": 64.17
+  },
+  "launch_check": "PASS | 100,000 products | 1,874,457 reviews | Python 3.12.14 | XGBoost 3.4.1 | LangGraph | Contextual ABSA Transformer | Streamlit 1.67.0",
+  "unchanged_base_files": 403,
+  "modified_base_files": [
+    "phase4_llm/contextual_absa_service.py",
+    "src/absa/__init__.py",
+    "src/absa/contextual.py",
+    "src/absa/target_scope.py",
+    "src/absa/taxonomy.py",
+    "src/absa/validator.py"
+  ],
+  "base_archives": [
+    {
+      "name": "Forouhar_Professional_ABSA_Final.zip",
+      "sha256": "d57b8d334fe09e174d684984479f7a8c66dc134cccbcc02369bfefdc7a9953d2"
+    },
+    {
+      "name": "Forouhar_Professional_Contextual_ABSA_Update.zip",
+      "sha256": "8f726cd787370de30d0e6cf05b19c933432325570e8491c6a53b1b8d2ec9c8f3"
+    }
+  ]
+}

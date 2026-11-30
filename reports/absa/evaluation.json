@@ -1,0 +1,3171 @@
+{
+  "version": "absa-fa-v1",
+  "benchmark_type": "targeted development set and diagnostic iteration; separate small random verification set",
+  "product_count": 7,
+  "overall": {
+    "tp": 59,
+    "fp": 2,
+    "fn": 3,
+    "cases": 56,
+    "exact": 52,
+    "precision": 0.9672,
+    "recall": 0.9516,
+    "f1": 0.9593
+  },
+  "categories": {
+    "shoes": {
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "cases": 29,
+      "exact": 29,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "wear": {
+      "tp": 9,
+      "fp": 2,
+      "fn": 2,
+      "cases": 10,
+      "exact": 7,
+      "precision": 0.8182,
+      "recall": 0.8182,
+      "f1": 0.8182
+    },
+    "books": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "cases": 4,
+      "exact": 3,
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.8889
+    },
+    "beauty": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "cases": 6,
+      "exact": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "food": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "cases": 4,
+      "exact": 4,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "electronics": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "cases": 3,
+      "exact": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "cases": [
+    {
+      "case_id": "ABSA-001",
+      "product_id": 3056743,
+      "comment_id": 53666592,
+      "expected": [
+        [
+          "glue",
+          "negative"
+        ]
+      ],
+      "predicted": [
+        [
+          "glue",
+          "negative"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-002",
+      "product_id": 3056743,
+      "comment_id": 52397561,
+      "expected": [
+        [
+          "outsole",
+          "negative"
+        ]
+      ],
+      "predicted": [
+        [
+          "outsole",
+          "negative"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-003",
+      "product_id": 3056743,
+      "comment_id": 53088732,
+      "expected": [
+        [
+          "stitching",
+          "negative"
+        ]
+      ],
+      "predicted": [
+        [
+          "stitching",
+          "negative"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-004",
+      "product_id": 3056743,
+      "comment_id": 53088732,
+      "expected": [
+        [
+          "size",
+          "negative"
+        ]
+      ],
+      "predicted": [
+        [
+          "size",
+          "negative"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-005",
+      "product_id": 3056743,
+      "comment_id": 54636350,
+      "expected": [
+        [
+          "cleaning",
+          "negative"
+        ]
+      ],
+      "predicted": [
+        [
+          "cleaning",
+          "negative"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-006",
+      "product_id": 3056743,
+      "comment_id": 54636350,
+      "expected": [
+        [
+          "cleaning",
+          "negative"
+        ]
+      ],
+      "predicted": [
+        [
+          "cleaning",
+          "negative"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-007",
+      "product_id": 3056743,
+      "comment_id": 54636350,
+      "expected": [
+        [
+          "comfort",
+          "positive"
+        ]
+      ],
+      "predicted": [
+        [
+          "comfort",
+          "positive"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-008",
+      "product_id": 3056743,
+      "comment_id": 54636350,
+      "expected": [
+        [
+          "glue",
+          "positive"
+        ]
+      ],
+      "predicted": [
+        [
+          "glue",
+          "positive"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-009",
+      "product_id": 3056743,
+      "comment_id": 54636350,
+      "expected": [
+        [
+          "laces",
+          "positive"
+        ]
+      ],
+      "predicted": [
+        [
+          "laces",
+          "positive"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-010",
+      "product_id": 3056743,
+      "comment_id": 52722229,
+      "expected": [
+        [
+          "insole",
+          "positive"
+        ],
+        [
+          "softness",
+          "positive"
+        ]
+      ],
+      "predicted": [
+        [
+          "insole",
+          "positive"
+        ],
+        [
+          "softness",
+          "positive"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-011",
+      "product_id": 3056743,
+      "comment_id": 52722229,
+      "expected": [
+        [
+          "cushion",
+          "positive"
+        ]
+      ],
+      "predicted": [
+        [
+          "cushion",
+          "positive"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-012",
+      "product_id": 3056743,
+      "comment_id": 52722229,
+      "expected": [
+        [
+          "appearance",
+          "positive"
+        ],
+        [
+          "quality",
+          "positive"
+        ]
+      ],
+      "predicted": [
+        [
+          "appearance",
+          "positive"
+        ],
+        [
+          "quality",
+          "positive"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-013",
+      "product_id": 3056743,
+      "comment_id": 52275849,
+      "expected": [
+        [
+          "appearance",
+          "negative"
+        ],
+        [
+          "comfort",
+          "positive"
+        ]
+      ],
+      "predicted": [
+        [
+          "appearance",
+          "negative"
+        ],
+        [
+          "comfort",
+          "positive"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-014",
+      "product_id": 3056743,
+      "comment_id": 52431927,
+      "expected": [
+        [
+          "appearance",
+          "negative"
+        ]
+      ],
+      "predicted": [
+        [
+          "appearance",
+          "negative"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-015",
+      "product_id": 3056743,
+      "comment_id": 52431927,
+      "expected": [
+        [
+          "appearance",
+          "negative"
+        ],
+        [
+          "insole",
+          "negative"
+        ]
+      ],
+      "predicted": [
+        [
+          "appearance",
+          "negative"
+        ],
+        [
+          "insole",
+          "negative"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-016",
+      "product_id": 3056743,
+      "comment_id": 53046397,
+      "expected": [
+        [
+          "cleaning",
+          "negative"
+        ]
+      ],
+      "predicted": [
+        [
+          "cleaning",
+          "negative"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-017",
+      "product_id": 3056743,
+      "comment_id": 52986685,
+      "expected": [
+        [
+          "cleaning",
+          "negative"
+        ]
+      ],
+      "predicted": [
+        [
+          "cleaning",
+          "negative"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-018",
+      "product_id": 3056743,
+      "comment_id": 52975842,
+      "expected": [
+        [
+          "glue",
+          "negative"
+        ]
+      ],
+      "predicted": [
+        [
+          "glue",
+          "negative"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-019",
+      "product_id": 3056743,
+      "comment_id": 52975842,
+      "expected": [
+        [
+          "outsole",
+          "negative"
+        ]
+      ],
+      "predicted": [
+        [
+          "outsole",
+          "negative"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-020",
+      "product_id": 3056743,
+      "comment_id": 53780363,
+      "expected": [
+        [
+          "outsole",
+          "negative"
+        ]
+      ],
+      "predicted": [
+        [
+          "outsole",
+          "negative"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-021",
+      "product_id": 3056743,
+      "comment_id": 53325910,
+      "expected": [
+        [
+          "outsole",
+          "negative"
+        ]
+      ],
+      "predicted": [
+        [
+          "outsole",
+          "negative"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-022",
+      "product_id": 3056743,
+      "comment_id": 53780363,
+      "expected": [],
+      "predicted": [],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-023",
+      "product_id": 3056743,
+      "comment_id": 53780363,
+      "expected": [],
+      "predicted": [],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-024",
+      "product_id": 3056743,
+      "comment_id": 53588886,
+      "expected": [
+        [
+          "color_stability",
+          "negative"
+        ]
+      ],
+      "predicted": [
+        [
+          "color_stability",
+          "negative"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-025",
+      "product_id": 3056743,
+      "comment_id": 54291898,
+      "expected": [
+        [
+          "comfort",
+          "negative"
+        ]
+      ],
+      "predicted": [
+        [
+          "comfort",
+          "negative"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-026",
+      "product_id": 3056743,
+      "comment_id": 53521928,
+      "expected": [
+        [
+          "softness",
+          "positive"
+        ]
+      ],
+      "predicted": [
+        [
+          "softness",
+          "positive"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-027",
+      "product_id": 3056743,
+      "comment_id": 52171207,
+      "expected": [
+        [
+          "weight",
+          "positive"
+        ]
+      ],
+      "predicted": [
+        [
+          "weight",
+          "positive"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-028",
+      "product_id": 3056743,
+      "comment_id": 52171207,
+      "expected": [
+        [
+          "color",
+          "negative"
+        ]
+      ],
+      "predicted": [
+        [
+          "color",
+          "negative"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-029",
+      "product_id": 3056743,
+      "comment_id": 54652494,
+      "expected": [],
+      "predicted": [],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-030",
+      "product_id": 2493420,
+      "comment_id": 29638922,
+      "expected": [
+        [
+          "appearance",
+          "positive"
+        ],
+        [
+          "size",
+          "negative"
+        ]
+      ],
+      "predicted": [
+        [
+          "appearance",
+          "positive"
+        ],
+        [
+          "size",
+          "negative"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-031",
+      "product_id": 2493420,
+      "comment_id": 29572023,
+      "expected": [
+        [
+          "print_design",
+          "negative"
+        ]
+      ],
+      "predicted": [
+        [
+          "print_design",
+          "negative"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-032",
+      "product_id": 2493420,
+      "comment_id": 29572023,
+      "expected": [
+        [
+          "warmth",
+          "positive"
+        ]
+      ],
+      "predicted": [
+        [
+          "warmth",
+          "positive"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-033",
+      "product_id": 2493420,
+      "comment_id": 30199740,
+      "expected": [
+        [
+          "size",
+          "negative"
+        ]
+      ],
+      "predicted": [],
+      "exact": false
+    },
+    {
+      "case_id": "ABSA-034",
+      "product_id": 2493420,
+      "comment_id": 30199740,
+      "expected": [
+        [
+          "scent",
+          "negative"
+        ]
+      ],
+      "predicted": [
+        [
+          "scent",
+          "negative"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-035",
+      "product_id": 142958,
+      "comment_id": 24306289,
+      "expected": [
+        [
+          "print",
+          "positive"
+        ]
+      ],
+      "predicted": [
+        [
+          "print",
+          "positive"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-036",
+      "product_id": 142958,
+      "comment_id": 31188523,
+      "expected": [
+        [
+          "translation",
+          "positive"
+        ]
+      ],
+      "predicted": [
+        [
+          "translation",
+          "positive"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-037",
+      "product_id": 142958,
+      "comment_id": 31211775,
+      "expected": [
+        [
+          "content",
+          "positive"
+        ],
+        [
+          "print",
+          "positive"
+        ]
+      ],
+      "predicted": [
+        [
+          "content",
+          "positive"
+        ],
+        [
+          "print",
+          "positive"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-038",
+      "product_id": 142958,
+      "comment_id": 30953819,
+      "expected": [
+        [
+          "content",
+          "positive"
+        ]
+      ],
+      "predicted": [],
+      "exact": false
+    },
+    {
+      "case_id": "ABSA-039",
+      "product_id": 4012333,
+      "comment_id": 54064836,
+      "expected": [
+        [
+          "hydration",
+          "positive"
+        ]
+      ],
+      "predicted": [
+        [
+          "hydration",
+          "positive"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-040",
+      "product_id": 4012333,
+      "comment_id": 54124033,
+      "expected": [
+        [
+          "hydration",
+          "positive"
+        ]
+      ],
+      "predicted": [
+        [
+          "hydration",
+          "positive"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-041",
+      "product_id": 4012333,
+      "comment_id": 54124033,
+      "expected": [
+        [
+          "oil_control",
+          "positive"
+        ]
+      ],
+      "predicted": [
+        [
+          "oil_control",
+          "positive"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-042",
+      "product_id": 4012333,
+      "comment_id": 54148295,
+      "expected": [
+        [
+          "scent",
+          "positive"
+        ]
+      ],
+      "predicted": [
+        [
+          "scent",
+          "positive"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-043",
+      "product_id": 4012333,
+      "comment_id": 54148295,
+      "expected": [
+        [
+          "skin_type",
+          "positive"
+        ]
+      ],
+      "predicted": [
+        [
+          "skin_type",
+          "positive"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-044",
+      "product_id": 4012333,
+      "comment_id": 54070514,
+      "expected": [
+        [
+          "texture",
+          "positive"
+        ]
+      ],
+      "predicted": [
+        [
+          "texture",
+          "positive"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-045",
+      "product_id": 7745602,
+      "comment_id": 53447768,
+      "expected": [
+        [
+          "capacity",
+          "positive"
+        ]
+      ],
+      "predicted": [
+        [
+          "capacity",
+          "positive"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-046",
+      "product_id": 7745602,
+      "comment_id": 53447768,
+      "expected": [
+        [
+          "strap",
+          "negative"
+        ]
+      ],
+      "predicted": [
+        [
+          "strap",
+          "negative"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-047",
+      "product_id": 7745602,
+      "comment_id": 53510310,
+      "expected": [
+        [
+          "zipper",
+          "positive"
+        ]
+      ],
+      "predicted": [
+        [
+          "durability",
+          "positive"
+        ],
+        [
+          "zipper",
+          "positive"
+        ]
+      ],
+      "exact": false
+    },
+    {
+      "case_id": "ABSA-048",
+      "product_id": 7745602,
+      "comment_id": 53510310,
+      "expected": [
+        [
+          "stitching",
+          "positive"
+        ]
+      ],
+      "predicted": [
+        [
+          "stitching",
+          "positive"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-049",
+      "product_id": 7745602,
+      "comment_id": 53501644,
+      "expected": [
+        [
+          "capacity",
+          "negative"
+        ]
+      ],
+      "predicted": [
+        [
+          "zipper",
+          "negative"
+        ]
+      ],
+      "exact": false
+    },
+    {
+      "case_id": "ABSA-050",
+      "product_id": 5303761,
+      "comment_id": 39874565,
+      "expected": [
+        [
+          "color",
+          "positive"
+        ],
+        [
+          "scent",
+          "positive"
+        ],
+        [
+          "taste",
+          "positive"
+        ]
+      ],
+      "predicted": [
+        [
+          "color",
+          "positive"
+        ],
+        [
+          "scent",
+          "positive"
+        ],
+        [
+          "taste",
+          "positive"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-051",
+      "product_id": 5303761,
+      "comment_id": 42267788,
+      "expected": [
+        [
+          "scent",
+          "positive"
+        ]
+      ],
+      "predicted": [
+        [
+          "scent",
+          "positive"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-052",
+      "product_id": 5303761,
+      "comment_id": 36558366,
+      "expected": [
+        [
+          "quality",
+          "negative"
+        ]
+      ],
+      "predicted": [
+        [
+          "quality",
+          "negative"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-053",
+      "product_id": 5303761,
+      "comment_id": 47207527,
+      "expected": [
+        [
+          "food_texture",
+          "negative"
+        ]
+      ],
+      "predicted": [
+        [
+          "food_texture",
+          "negative"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-054",
+      "product_id": 2328532,
+      "comment_id": 25255832,
+      "expected": [
+        [
+          "comfort",
+          "negative"
+        ],
+        [
+          "sound",
+          "positive"
+        ],
+        [
+          "weight",
+          "positive"
+        ]
+      ],
+      "predicted": [
+        [
+          "comfort",
+          "negative"
+        ],
+        [
+          "sound",
+          "positive"
+        ],
+        [
+          "weight",
+          "positive"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-055",
+      "product_id": 2328532,
+      "comment_id": 24650223,
+      "expected": [],
+      "predicted": [],
+      "exact": true
+    },
+    {
+      "case_id": "ABSA-056",
+      "product_id": 2328532,
+      "comment_id": 41114901,
+      "expected": [
+        [
+          "connection",
+          "negative"
+        ]
+      ],
+      "predicted": [
+        [
+          "connection",
+          "negative"
+        ]
+      ],
+      "exact": true
+    }
+  ],
+  "random_body_audit": {
+    "product_count": 7,
+    "overall": {
+      "tp": 30,
+      "fp": 1,
+      "fn": 6,
+      "cases": 28,
+      "exact": 24,
+      "precision": 0.9677,
+      "recall": 0.8333,
+      "f1": 0.8955
+    },
+    "categories": {
+      "books": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "cases": 4,
+        "exact": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "electronics": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 2,
+        "cases": 4,
+        "exact": 3,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75
+      },
+      "wear": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 1,
+        "cases": 8,
+        "exact": 7,
+        "precision": 1.0,
+        "recall": 0.9167,
+        "f1": 0.9565
+      },
+      "shoes": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "cases": 4,
+        "exact": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "beauty": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "cases": 4,
+        "exact": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "food": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 3,
+        "cases": 4,
+        "exact": 2,
+        "precision": 0.75,
+        "recall": 0.5,
+        "f1": 0.6
+      }
+    },
+    "cases": [
+      {
+        "case_id": "H-01",
+        "product_id": 142958,
+        "comment_id": 38824628,
+        "expected": [
+          [
+            "appearance",
+            "positive"
+          ],
+          [
+            "translation",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "appearance",
+            "positive"
+          ],
+          [
+            "translation",
+            "positive"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "H-02",
+        "product_id": 142958,
+        "comment_id": 54244259,
+        "expected": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "H-03",
+        "product_id": 142958,
+        "comment_id": 34258605,
+        "expected": [
+          [
+            "content",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "content",
+            "positive"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "H-04",
+        "product_id": 142958,
+        "comment_id": 52641150,
+        "expected": [],
+        "predicted": [],
+        "exact": true
+      },
+      {
+        "case_id": "H-05",
+        "product_id": 2328532,
+        "comment_id": 41644891,
+        "expected": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "H-06",
+        "product_id": 2328532,
+        "comment_id": 47034569,
+        "expected": [
+          [
+            "quality",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "quality",
+            "positive"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "H-07",
+        "product_id": 2328532,
+        "comment_id": 51424294,
+        "expected": [
+          [
+            "performance",
+            "negative"
+          ],
+          [
+            "performance",
+            "positive"
+          ]
+        ],
+        "predicted": [],
+        "exact": false
+      },
+      {
+        "case_id": "H-08",
+        "product_id": 2328532,
+        "comment_id": 46955868,
+        "expected": [
+          [
+            "quality",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "quality",
+            "positive"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "H-09",
+        "product_id": 2493420,
+        "comment_id": 40929016,
+        "expected": [
+          [
+            "appearance",
+            "positive"
+          ],
+          [
+            "delivery",
+            "positive"
+          ],
+          [
+            "match",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "appearance",
+            "positive"
+          ],
+          [
+            "match",
+            "positive"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "case_id": "H-10",
+        "product_id": 2493420,
+        "comment_id": 47168048,
+        "expected": [],
+        "predicted": [],
+        "exact": true
+      },
+      {
+        "case_id": "H-11",
+        "product_id": 2493420,
+        "comment_id": 31070384,
+        "expected": [
+          [
+            "material",
+            "positive"
+          ],
+          [
+            "size",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "material",
+            "positive"
+          ],
+          [
+            "size",
+            "positive"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "H-12",
+        "product_id": 2493420,
+        "comment_id": 30978277,
+        "expected": [
+          [
+            "material",
+            "negative"
+          ],
+          [
+            "quality",
+            "negative"
+          ],
+          [
+            "stitching",
+            "negative"
+          ]
+        ],
+        "predicted": [
+          [
+            "material",
+            "negative"
+          ],
+          [
+            "quality",
+            "negative"
+          ],
+          [
+            "stitching",
+            "negative"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "H-13",
+        "product_id": 3056743,
+        "comment_id": 53246628,
+        "expected": [
+          [
+            "color",
+            "negative"
+          ]
+        ],
+        "predicted": [
+          [
+            "color",
+            "negative"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "H-14",
+        "product_id": 3056743,
+        "comment_id": 53051558,
+        "expected": [],
+        "predicted": [],
+        "exact": true
+      },
+      {
+        "case_id": "H-15",
+        "product_id": 3056743,
+        "comment_id": 54192367,
+        "expected": [
+          [
+            "comfort",
+            "positive"
+          ],
+          [
+            "material",
+            "positive"
+          ],
+          [
+            "softness",
+            "negative"
+          ]
+        ],
+        "predicted": [
+          [
+            "comfort",
+            "positive"
+          ],
+          [
+            "material",
+            "positive"
+          ],
+          [
+            "softness",
+            "negative"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "H-16",
+        "product_id": 3056743,
+        "comment_id": 52856899,
+        "expected": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "H-17",
+        "product_id": 4012333,
+        "comment_id": 54117253,
+        "expected": [
+          [
+            "freshness",
+            "positive"
+          ],
+          [
+            "price",
+            "positive"
+          ],
+          [
+            "quality",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "freshness",
+            "positive"
+          ],
+          [
+            "price",
+            "positive"
+          ],
+          [
+            "quality",
+            "positive"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "H-18",
+        "product_id": 4012333,
+        "comment_id": 54263970,
+        "expected": [],
+        "predicted": [],
+        "exact": true
+      },
+      {
+        "case_id": "H-19",
+        "product_id": 4012333,
+        "comment_id": 54096129,
+        "expected": [],
+        "predicted": [],
+        "exact": true
+      },
+      {
+        "case_id": "H-20",
+        "product_id": 4012333,
+        "comment_id": 54221947,
+        "expected": [
+          [
+            "scent",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "scent",
+            "positive"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "H-21",
+        "product_id": 5303761,
+        "comment_id": 48038574,
+        "expected": [
+          [
+            "food_texture",
+            "negative"
+          ]
+        ],
+        "predicted": [],
+        "exact": false
+      },
+      {
+        "case_id": "H-22",
+        "product_id": 5303761,
+        "comment_id": 38354271,
+        "expected": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "H-23",
+        "product_id": 5303761,
+        "comment_id": 40358112,
+        "expected": [
+          [
+            "performance",
+            "negative"
+          ],
+          [
+            "performance",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "color",
+            "negative"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "case_id": "H-24",
+        "product_id": 5303761,
+        "comment_id": 49324855,
+        "expected": [
+          [
+            "authenticity",
+            "negative"
+          ],
+          [
+            "scent",
+            "negative"
+          ]
+        ],
+        "predicted": [
+          [
+            "authenticity",
+            "negative"
+          ],
+          [
+            "scent",
+            "negative"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "H-25",
+        "product_id": 7745602,
+        "comment_id": 53029724,
+        "expected": [
+          [
+            "strap",
+            "negative"
+          ]
+        ],
+        "predicted": [
+          [
+            "strap",
+            "negative"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "H-26",
+        "product_id": 7745602,
+        "comment_id": 54707263,
+        "expected": [
+          [
+            "appearance",
+            "positive"
+          ],
+          [
+            "capacity",
+            "negative"
+          ],
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "appearance",
+            "positive"
+          ],
+          [
+            "capacity",
+            "negative"
+          ],
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "H-27",
+        "product_id": 7745602,
+        "comment_id": 53771341,
+        "expected": [],
+        "predicted": [],
+        "exact": true
+      },
+      {
+        "case_id": "H-28",
+        "product_id": 7745602,
+        "comment_id": 54125523,
+        "expected": [],
+        "predicted": [],
+        "exact": true
+      }
+    ]
+  },
+  "random_body_verification": {
+    "product_count": 7,
+    "overall": {
+      "tp": 8,
+      "fp": 4,
+      "fn": 19,
+      "cases": 21,
+      "exact": 6,
+      "precision": 0.6667,
+      "recall": 0.2963,
+      "f1": 0.4103
+    },
+    "categories": {
+      "books": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 4,
+        "cases": 3,
+        "exact": 0,
+        "precision": 0.3333,
+        "recall": 0.2,
+        "f1": 0.25
+      },
+      "electronics": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "cases": 3,
+        "exact": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "wear": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 3,
+        "cases": 6,
+        "exact": 3,
+        "precision": 1.0,
+        "recall": 0.5714,
+        "f1": 0.7273
+      },
+      "shoes": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 1,
+        "cases": 3,
+        "exact": 2,
+        "precision": 1.0,
+        "recall": 0.6667,
+        "f1": 0.8
+      },
+      "beauty": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 4,
+        "cases": 3,
+        "exact": 0,
+        "precision": 0.5,
+        "recall": 0.2,
+        "f1": 0.2857
+      },
+      "food": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 3,
+        "cases": 3,
+        "exact": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "cases": [
+      {
+        "case_id": "V-01",
+        "product_id": 142958,
+        "comment_id": 47365262,
+        "expected": [
+          [
+            "content",
+            "negative"
+          ]
+        ],
+        "predicted": [],
+        "exact": false
+      },
+      {
+        "case_id": "V-02",
+        "product_id": 142958,
+        "comment_id": 44295795,
+        "expected": [
+          [
+            "content",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "appearance",
+            "positive"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "case_id": "V-03",
+        "product_id": 142958,
+        "comment_id": 40063566,
+        "expected": [
+          [
+            "content",
+            "positive"
+          ],
+          [
+            "print",
+            "positive"
+          ],
+          [
+            "translation",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "appearance",
+            "positive"
+          ],
+          [
+            "content",
+            "positive"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "case_id": "V-04",
+        "product_id": 2328532,
+        "comment_id": 35099165,
+        "expected": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "predicted": [],
+        "exact": false
+      },
+      {
+        "case_id": "V-05",
+        "product_id": 2328532,
+        "comment_id": 37309279,
+        "expected": [
+          [
+            "performance",
+            "positive"
+          ],
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "predicted": [],
+        "exact": false
+      },
+      {
+        "case_id": "V-06",
+        "product_id": 2328532,
+        "comment_id": 46353725,
+        "expected": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "predicted": [],
+        "exact": false
+      },
+      {
+        "case_id": "V-07",
+        "product_id": 2493420,
+        "comment_id": 31340772,
+        "expected": [
+          [
+            "appearance",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "appearance",
+            "positive"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "V-08",
+        "product_id": 2493420,
+        "comment_id": 31028064,
+        "expected": [
+          [
+            "size",
+            "negative"
+          ]
+        ],
+        "predicted": [
+          [
+            "size",
+            "negative"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "V-09",
+        "product_id": 2493420,
+        "comment_id": 32973581,
+        "expected": [
+          [
+            "price",
+            "positive"
+          ],
+          [
+            "quality",
+            "negative"
+          ]
+        ],
+        "predicted": [
+          [
+            "quality",
+            "negative"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "case_id": "V-10",
+        "product_id": 3056743,
+        "comment_id": 54498540,
+        "expected": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "V-11",
+        "product_id": 3056743,
+        "comment_id": 52991629,
+        "expected": [
+          [
+            "performance",
+            "positive"
+          ]
+        ],
+        "predicted": [],
+        "exact": false
+      },
+      {
+        "case_id": "V-12",
+        "product_id": 3056743,
+        "comment_id": 52979920,
+        "expected": [
+          [
+            "material",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "material",
+            "positive"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "case_id": "V-13",
+        "product_id": 4012333,
+        "comment_id": 54322477,
+        "expected": [
+          [
+            "match",
+            "negative"
+          ],
+          [
+            "size",
+            "negative"
+          ]
+        ],
+        "predicted": [],
+        "exact": false
+      },
+      {
+        "case_id": "V-14",
+        "product_id": 4012333,
+        "comment_id": 54111178,
+        "expected": [
+          [
+            "scent",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "freshness",
+            "positive"
+          ],
+          [
+            "scent",
+            "positive"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "case_id": "V-15",
+        "product_id": 4012333,
+        "comment_id": 54147632,
+        "expected": [
+          [
+            "effect",
+            "positive"
+          ],
+          [
+            "oil_control",
+            "positive"
+          ]
+        ],
+        "predicted": [],
+        "exact": false
+      },
+      {
+        "case_id": "V-16",
+        "product_id": 5303761,
+        "comment_id": 45441172,
+        "expected": [],
+        "predicted": [],
+        "exact": true
+      },
+      {
+        "case_id": "V-17",
+        "product_id": 5303761,
+        "comment_id": 38680631,
+        "expected": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "predicted": [],
+        "exact": false
+      },
+      {
+        "case_id": "V-18",
+        "product_id": 5303761,
+        "comment_id": 38534479,
+        "expected": [
+          [
+            "color",
+            "negative"
+          ],
+          [
+            "scent",
+            "negative"
+          ]
+        ],
+        "predicted": [
+          [
+            "weight",
+            "positive"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "case_id": "V-19",
+        "product_id": 7745602,
+        "comment_id": 54298814,
+        "expected": [
+          [
+            "performance",
+            "positive"
+          ]
+        ],
+        "predicted": [],
+        "exact": false
+      },
+      {
+        "case_id": "V-20",
+        "product_id": 7745602,
+        "comment_id": 53745907,
+        "expected": [],
+        "predicted": [],
+        "exact": true
+      },
+      {
+        "case_id": "V-21",
+        "product_id": 7745602,
+        "comment_id": 53305146,
+        "expected": [
+          [
+            "material",
+            "positive"
+          ],
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "predicted": [
+          [
+            "material",
+            "positive"
+          ]
+        ],
+        "exact": false
+      }
+    ]
+  },
+  "demo_original_product": [
+    {
+      "query": "خریداران بیشتر از کدام ویژگی‌ها راضی بوده‌اند؟",
+      "legacy": {
+        "summary": "در دادهٔ واقعیِ در دسترس برای این محصول، 199 نظر ثبت شده است.\nدر 199 نظر دارای متن، موضوع‌های مثبت زیر با قواعد مشخص روی فیلدهای مزایا/معایب و جمله‌های دارای نشانهٔ روشنِ رضایت یا نارضایتی شناسایی شدند:\n• قیمت و ارزش خرید: 54 نظر از 199 (نظر 52412446، نظر 54016180؛ نمونهٔ شاهد).\n• راحتی و وزن: 39 نظر از 199 (نظر 54636350، نظر 53521928؛ نمونهٔ شاهد).\n• کیفیت و جنس: 34 نظر از 199 (نظر 52722229، نظر 53780363، نظر 54652020؛ نمونهٔ شاهد).\nهر نظر در هر موضوع یک‌بار شمرده می‌شود. این شمارش فقط اشاره‌های صریحی را پوشش می‌دهد که قواعد شناسایی کرده‌اند.\n• «نسبت به قیمت خوب بود» (نظر 52412446)\n• «راحت مناسب برای پیاده روی» (نظر 54636350)\n• «خوش ساخت و ظاهر عالی» (نظر 52722229)\n• «قیمت مناسب» (نظر 54016180)",
+        "text_reviews": 199,
+        "review_count": 199,
+        "main_witnesses": 8,
+        "latency_ms": 65.64,
+        "api_attempts": 0
+      },
+      "absa": {
+        "summary": "در 199 نظر متنیِ موجود، نکته‌های مثبت با بیشترین اشارهٔ شناسایی‌شده: قیمت و ارزش خرید (51 نظر)، زیبایی و طراحی (40 نظر)، راحتی استفاده (29 نظر)، کیفیت ساخت (کلی) (20 نظر).",
+        "text_reviews": 199,
+        "review_count": 199,
+        "main_witnesses": 8,
+        "latency_ms": 102.783,
+        "api_attempts": 0,
+        "positive_aspects": [
+          {
+            "aspect_id": "price",
+            "label": "قیمت و ارزش خرید",
+            "count": 51,
+            "denominator": 199,
+            "evidence_ids": [
+              53325910,
+              53259431
+            ]
+          },
+          {
+            "aspect_id": "appearance",
+            "label": "زیبایی و طراحی",
+            "count": 40,
+            "denominator": 199,
+            "evidence_ids": [
+              53301850,
+              52627905
+            ]
+          },
+          {
+            "aspect_id": "comfort",
+            "label": "راحتی استفاده",
+            "count": 29,
+            "denominator": 199,
+            "evidence_ids": [
+              52967386,
+              53325910
+            ]
+          },
+          {
+            "aspect_id": "quality",
+            "label": "کیفیت ساخت (کلی)",
+            "count": 20,
+            "denominator": 199,
+            "evidence_ids": [
+              53665400,
+              52850161
+            ]
+          },
+          {
+            "aspect_id": "weight",
+            "label": "وزن و سبکی",
+            "count": 18,
+            "denominator": 199,
+            "evidence_ids": [
+              53228585,
+              54548743
+            ]
+          },
+          {
+            "aspect_id": "size",
+            "label": "اندازه و تناسب",
+            "count": 14,
+            "denominator": 199,
+            "evidence_ids": [
+              53422055,
+              53606779
+            ]
+          },
+          {
+            "aspect_id": "material",
+            "label": "جنس و مواد",
+            "count": 10,
+            "denominator": 199,
+            "evidence_ids": [
+              54192367,
+              54654027
+            ]
+          },
+          {
+            "aspect_id": "softness",
+            "label": "نرمی و انعطاف‌پذیری",
+            "count": 7,
+            "denominator": 199,
+            "evidence_ids": [
+              52438411,
+              53069742
+            ]
+          },
+          {
+            "aspect_id": "match",
+            "label": "مطابقت با توضیحات و تصویر",
+            "count": 4,
+            "denominator": 199,
+            "evidence_ids": [
+              52538575,
+              52266737
+            ]
+          },
+          {
+            "aspect_id": "packaging",
+            "label": "بسته‌بندی",
+            "count": 3,
+            "denominator": 199,
+            "evidence_ids": [
+              54014397,
+              52450697
+            ]
+          },
+          {
+            "aspect_id": "color",
+            "label": "رنگ و تنوع",
+            "count": 2,
+            "denominator": 199,
+            "evidence_ids": [
+              54268631,
+              52699699
+            ]
+          },
+          {
+            "aspect_id": "performance",
+            "label": "کارایی و عملکرد",
+            "count": 2,
+            "denominator": 199,
+            "evidence_ids": [
+              52234238,
+              52346358
+            ]
+          },
+          {
+            "aspect_id": "stitching",
+            "label": "دوخت و درزها",
+            "count": 2,
+            "denominator": 199,
+            "evidence_ids": [
+              54234958,
+              52966116
+            ]
+          },
+          {
+            "aspect_id": "breathability",
+            "label": "تهویه و تعریق پا",
+            "count": 1,
+            "denominator": 199,
+            "evidence_ids": [
+              54291898
+            ]
+          },
+          {
+            "aspect_id": "cushion",
+            "label": "ضربه‌گیری و پشتیبانی پا",
+            "count": 1,
+            "denominator": 199,
+            "evidence_ids": [
+              52722229
+            ]
+          },
+          {
+            "aspect_id": "durability",
+            "label": "دوام و ماندگاری",
+            "count": 1,
+            "denominator": 199,
+            "evidence_ids": [
+              52338939
+            ]
+          },
+          {
+            "aspect_id": "glue",
+            "label": "چسب‌کاری و اتصال",
+            "count": 1,
+            "denominator": 199,
+            "evidence_ids": [
+              54636350
+            ]
+          },
+          {
+            "aspect_id": "insole",
+            "label": "کفی و داخل کفش",
+            "count": 1,
+            "denominator": 199,
+            "evidence_ids": [
+              52722229
+            ]
+          },
+          {
+            "aspect_id": "laces",
+            "label": "بند و زبانه",
+            "count": 1,
+            "denominator": 199,
+            "evidence_ids": [
+              54636350
+            ]
+          }
+        ],
+        "negative_aspects": []
+      }
+    },
+    {
+      "query": "ایرادهای پرتکرار این محصول چیست؟",
+      "legacy": {
+        "summary": "در دادهٔ واقعیِ در دسترس برای این محصول، 199 نظر ثبت شده است.\nدر 199 نظر دارای متن، موضوع‌های منفی زیر با قواعد مشخص روی فیلدهای مزایا/معایب و جمله‌های دارای نشانهٔ روشنِ رضایت یا نارضایتی شناسایی شدند:\n• کیفیت و جنس: 12 نظر از 199 (نظر 53780363، نظر 53325910؛ نمونهٔ شاهد).\n• اندازه و تناسب: 5 نظر از 199 (نظر 53088732؛ نمونهٔ شاهد).\n• ظاهر و رنگ: 4 نظر از 199 (نظر 52171207؛ نمونهٔ شاهد).\nهر نظر در هر موضوع یک‌بار شمرده می‌شود. این شمارش فقط اشاره‌های صریحی را پوشش می‌دهد که قواعد شناسایی کرده‌اند.\n• «لژ کفش فوق العاده بی کیفیت هست، حتی میشه گفت بی نهایت بی کیفیت» (نظر 53780363)\n• «قالب کفش بزرگ و مردانه هست» (نظر 53088732)\n• «تک رنگ بودن (سفید) که فعلا امکان انتخاب رنگ نیس» (نظر 52171207)\n• «بیشتر از یک ربع پیاده روی کردم پام رو داشت اذیت میکرد» (نظر 54291898)",
+        "text_reviews": 199,
+        "review_count": 199,
+        "main_witnesses": 8,
+        "latency_ms": 45.323,
+        "api_attempts": 0
+      },
+      "absa": {
+        "summary": "در 199 نظر متنیِ موجود، ایرادهای با بیشترین اشارهٔ شناسایی‌شده: نظافت و تمیزشوندگی (9 نظر)، جنس و مواد (8 نظر)، کیفیت ساخت (کلی) (5 نظر)، زیبایی و طراحی (4 نظر).",
+        "text_reviews": 199,
+        "review_count": 199,
+        "main_witnesses": 8,
+        "latency_ms": 102.127,
+        "api_attempts": 0,
+        "positive_aspects": [],
+        "negative_aspects": [
+          {
+            "aspect_id": "cleaning",
+            "label": "نظافت و تمیزشوندگی",
+            "count": 9,
+            "denominator": 199,
+            "evidence_ids": [
+              52452204,
+              52527315
+            ]
+          },
+          {
+            "aspect_id": "material",
+            "label": "جنس و مواد",
+            "count": 8,
+            "denominator": 199,
+            "evidence_ids": [
+              53060467,
+              53382458
+            ]
+          },
+          {
+            "aspect_id": "quality",
+            "label": "کیفیت ساخت (کلی)",
+            "count": 5,
+            "denominator": 199,
+            "evidence_ids": [
+              52627905,
+              53780363
+            ]
+          },
+          {
+            "aspect_id": "appearance",
+            "label": "زیبایی و طراحی",
+            "count": 4,
+            "denominator": 199,
+            "evidence_ids": [
+              54291898,
+              52846714
+            ]
+          },
+          {
+            "aspect_id": "glue",
+            "label": "چسب‌کاری و اتصال",
+            "count": 4,
+            "denominator": 199,
+            "evidence_ids": [
+              52975842,
+              53995742
+            ]
+          },
+          {
+            "aspect_id": "outsole",
+            "label": "زیره و لژ کفش",
+            "count": 4,
+            "denominator": 199,
+            "evidence_ids": [
+              53325910,
+              53780363
+            ]
+          },
+          {
+            "aspect_id": "color",
+            "label": "رنگ و تنوع",
+            "count": 3,
+            "denominator": 199,
+            "evidence_ids": [
+              52171207,
+              53246628
+            ]
+          },
+          {
+            "aspect_id": "color_stability",
+            "label": "ثبات رنگ و تغییر رنگ",
+            "count": 3,
+            "denominator": 199,
+            "evidence_ids": [
+              54652494,
+              53224446
+            ]
+          },
+          {
+            "aspect_id": "insole",
+            "label": "کفی و داخل کفش",
+            "count": 3,
+            "denominator": 199,
+            "evidence_ids": [
+              52431927,
+              54652020
+            ]
+          },
+          {
+            "aspect_id": "softness",
+            "label": "نرمی و انعطاف‌پذیری",
+            "count": 3,
+            "denominator": 199,
+            "evidence_ids": [
+              52438411,
+              54144112
+            ]
+          },
+          {
+            "aspect_id": "stitching",
+            "label": "دوخت و درزها",
+            "count": 3,
+            "denominator": 199,
+            "evidence_ids": [
+              54291898,
+              53088732
+            ]
+          },
+          {
+            "aspect_id": "durability",
+            "label": "دوام و ماندگاری",
+            "count": 2,
+            "denominator": 199,
+            "evidence_ids": [
+              53382458,
+              52468999
+            ]
+          },
+          {
+            "aspect_id": "laces",
+            "label": "بند و زبانه",
+            "count": 2,
+            "denominator": 199,
+            "evidence_ids": [
+              53106840,
+              52699699
+            ]
+          },
+          {
+            "aspect_id": "size",
+            "label": "اندازه و تناسب",
+            "count": 2,
+            "denominator": 199,
+            "evidence_ids": [
+              53088732,
+              53018775
+            ]
+          },
+          {
+            "aspect_id": "breathability",
+            "label": "تهویه و تعریق پا",
+            "count": 1,
+            "denominator": 199,
+            "evidence_ids": [
+              53208222
+            ]
+          },
+          {
+            "aspect_id": "comfort",
+            "label": "راحتی استفاده",
+            "count": 1,
+            "denominator": 199,
+            "evidence_ids": [
+              54291898
+            ]
+          },
+          {
+            "aspect_id": "match",
+            "label": "مطابقت با توضیحات و تصویر",
+            "count": 1,
+            "denominator": 199,
+            "evidence_ids": [
+              54652020
+            ]
+          },
+          {
+            "aspect_id": "performance",
+            "label": "کارایی و عملکرد",
+            "count": 1,
+            "denominator": 199,
+            "evidence_ids": [
+              53721920
+            ]
+          },
+          {
+            "aspect_id": "scent",
+            "label": "بو و رایحه",
+            "count": 1,
+            "denominator": 199,
+            "evidence_ids": [
+              54076468
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "query": "خریداران دربارهٔ کیفیت ساخت این محصول چه گفته‌اند؟",
+      "legacy": {
+        "summary": "در دادهٔ واقعیِ در دسترس برای این محصول، 199 نظر ثبت شده است.\n54 نظر با شواهد مرتبط پیدا شد. نتیجهٔ بررسی موضوع‌های پرسش:\n• کیفیت و جنس: در 54 نظر نشانهٔ مرتبط پیدا شد (نظر 54636350، نظر 53780363، نظر 52422871).\n  نشانهٔ روشن مثبت در 34 نظر از 199 نظر دارای متن (نظر 54636350، نظر 52422871، نظر 52452658).\n  نشانهٔ روشن منفی در 12 نظر از 199 نظر دارای متن (نظر 53780363).\nاین شمارش قاعده‌محور است و همهٔ معنای ضمنی نظرها را پوشش نمی‌دهد.\n• «بدون هیچگونه چسب کاری یا خرابی کفش» (نظر 54636350)\n• «لژ کفش فوق العاده بی کیفیت هست، حتی میشه گفت بی نهایت بی کیفیت» (نظر 53780363)\n• «کیفیت نسبت به قیمت خیلی خوبه البته من قیمت شگفت انگیز خریدم فقط سه روز دیرتراز زمان تحویلش رسید به دستم» (نظر 52422871)\n• «بسیار خوشگل و جنس خوب و با کیفیت ممنون از فروشنده عزیز فقط ای کاش همه سایز ها قیمت هاش یکی بود» (نظر 52452658)\nتجربه‌ها یکسان نیستند؛ نمونه‌های مثبت و منفی یا نظرهای ترکیبی را جداگانه بررسی کنید.",
+        "text_reviews": 199,
+        "review_count": 199,
+        "main_witnesses": 8,
+        "latency_ms": 53.43,
+        "api_attempts": 0
+      },
+      "absa": {
+        "summary": "در 199 نظر متنیِ موجود، نکته‌های مثبت با بیشترین اشارهٔ شناسایی‌شده: کیفیت ساخت (کلی) (20 نظر)، جنس و مواد (10 نظر)، دوخت و درزها (2 نظر).\nایرادهای با بیشترین اشارهٔ شناسایی‌شده: نظافت و تمیزشوندگی (9 نظر)، جنس و مواد (8 نظر)، کیفیت ساخت (کلی) (5 نظر).\nتجربه‌ها دربارهٔ جنس و مواد، کیفیت ساخت (کلی) یکسان نیست؛ این تفاوت را هنگام انتخاب در نظر بگیرید.\nدر جزئیات ساخت، چسب‌کاری و اتصال (4 نظر)، زیره و لژ کفش (4 نظر) نیز از مواردی هستند که باید بررسی شوند.",
+        "text_reviews": 199,
+        "review_count": 199,
+        "main_witnesses": 8,
+        "latency_ms": 112.416,
+        "api_attempts": 0,
+        "positive_aspects": [
+          {
+            "aspect_id": "quality",
+            "label": "کیفیت ساخت (کلی)",
+            "count": 20,
+            "denominator": 199,
+            "evidence_ids": [
+              53665400,
+              52850161
+            ]
+          },
+          {
+            "aspect_id": "material",
+            "label": "جنس و مواد",
+            "count": 10,
+            "denominator": 199,
+            "evidence_ids": [
+              54192367,
+              54654027
+            ]
+          },
+          {
+            "aspect_id": "stitching",
+            "label": "دوخت و درزها",
+            "count": 2,
+            "denominator": 199,
+            "evidence_ids": [
+              54234958,
+              52966116
+            ]
+          },
+          {
+            "aspect_id": "durability",
+            "label": "دوام و ماندگاری",
+            "count": 1,
+            "denominator": 199,
+            "evidence_ids": [
+              52338939
+            ]
+          },
+          {
+            "aspect_id": "glue",
+            "label": "چسب‌کاری و اتصال",
+            "count": 1,
+            "denominator": 199,
+            "evidence_ids": [
+              54636350
+            ]
+          },
+          {
+            "aspect_id": "laces",
+            "label": "بند و زبانه",
+            "count": 1,
+            "denominator": 199,
+            "evidence_ids": [
+              54636350
+            ]
+          }
+        ],
+        "negative_aspects": [
+          {
+            "aspect_id": "cleaning",
+            "label": "نظافت و تمیزشوندگی",
+            "count": 9,
+            "denominator": 199,
+            "evidence_ids": [
+              52452204,
+              52527315
+            ]
+          },
+          {
+            "aspect_id": "material",
+            "label": "جنس و مواد",
+            "count": 8,
+            "denominator": 199,
+            "evidence_ids": [
+              53060467,
+              53382458
+            ]
+          },
+          {
+            "aspect_id": "quality",
+            "label": "کیفیت ساخت (کلی)",
+            "count": 5,
+            "denominator": 199,
+            "evidence_ids": [
+              52627905,
+              53780363
+            ]
+          },
+          {
+            "aspect_id": "glue",
+            "label": "چسب‌کاری و اتصال",
+            "count": 4,
+            "denominator": 199,
+            "evidence_ids": [
+              52975842,
+              53995742
+            ]
+          },
+          {
+            "aspect_id": "outsole",
+            "label": "زیره و لژ کفش",
+            "count": 4,
+            "denominator": 199,
+            "evidence_ids": [
+              53325910,
+              53780363
+            ]
+          },
+          {
+            "aspect_id": "color_stability",
+            "label": "ثبات رنگ و تغییر رنگ",
+            "count": 3,
+            "denominator": 199,
+            "evidence_ids": [
+              54652494,
+              53224446
+            ]
+          },
+          {
+            "aspect_id": "stitching",
+            "label": "دوخت و درزها",
+            "count": 3,
+            "denominator": 199,
+            "evidence_ids": [
+              54291898,
+              53088732
+            ]
+          },
+          {
+            "aspect_id": "durability",
+            "label": "دوام و ماندگاری",
+            "count": 2,
+            "denominator": 199,
+            "evidence_ids": [
+              53382458,
+              52468999
+            ]
+          },
+          {
+            "aspect_id": "laces",
+            "label": "بند و زبانه",
+            "count": 2,
+            "denominator": 199,
+            "evidence_ids": [
+              53106840,
+              52699699
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "query": "ویژگی‌های خوب و بد پرتکرار این محصول چیست؟",
+      "legacy": {
+        "summary": "در دادهٔ واقعیِ در دسترس برای این محصول، 199 نظر ثبت شده است.\n3 نظر دارای متن مرتبط پیدا شد. چند تجربهٔ واقعی کاربران:\n• «سلام به نظرم شانسی هست که براتون خوبشو ارسال کنن یا ن ، برای من نخکش بود و جسب خیلی بدجور اکثر جاهای کفش ریخته بود و کنده نمیشد و کفش اگر نخ کش باشه و بخایید بسوزونید بشدت زشت میشه و اصلا نمیشه پوشید و اینم بگم از این جنس هایی هست» (نظر 54291898)\n• «به عنوان کفش پیاده روی و راه رفتن های سبک برای بیرون از خونه انتخاب کردم و سایزبندی دقیقی هم داشت و نیازی نیست سایز بزرگ تر تهیه بشه\r\nبا توجه به قیمت کاملا اقتصادی هیچ ایرادی وارد نیست اما لژ کفش از بی کیفیت ترین مواد ممکن ساخته ش» (نظر 53780363)\n• «واقعا عالی هرچی بگم کم گفتم این کفش تا حالا یکی از یکی از بهترین کفش هایی بوده که تا به حالا گرفتم. راحت. خوش پا..جنس عالی.» (نظر 53583671)\nتجربه‌ها یکسان نیستند؛ نمونه‌های مثبت و منفی یا نظرهای ترکیبی را جداگانه بررسی کنید.",
+        "text_reviews": 199,
+        "review_count": 199,
+        "main_witnesses": 3,
+        "latency_ms": 43.132,
+        "api_attempts": 0
+      },
+      "absa": {
+        "summary": "در 199 نظر متنیِ موجود، نکته‌های مثبت با بیشترین اشارهٔ شناسایی‌شده: قیمت و ارزش خرید (51 نظر)، زیبایی و طراحی (40 نظر)، راحتی استفاده (29 نظر).\nایرادهای با بیشترین اشارهٔ شناسایی‌شده: نظافت و تمیزشوندگی (9 نظر)، جنس و مواد (8 نظر)، کیفیت ساخت (کلی) (5 نظر).\nتجربه‌ها دربارهٔ جنس و مواد، کیفیت ساخت (کلی) یکسان نیست؛ این تفاوت را هنگام انتخاب در نظر بگیرید.",
+        "text_reviews": 199,
+        "review_count": 199,
+        "main_witnesses": 8,
+        "latency_ms": 112.269,
+        "api_attempts": 0,
+        "positive_aspects": [
+          {
+            "aspect_id": "price",
+            "label": "قیمت و ارزش خرید",
+            "count": 51,
+            "denominator": 199,
+            "evidence_ids": [
+              53325910,
+              53259431
+            ]
+          },
+          {
+            "aspect_id": "appearance",
+            "label": "زیبایی و طراحی",
+            "count": 40,
+            "denominator": 199,
+            "evidence_ids": [
+              53301850,
+              52627905
+            ]
+          },
+          {
+            "aspect_id": "comfort",
+            "label": "راحتی استفاده",
+            "count": 29,
+            "denominator": 199,
+            "evidence_ids": [
+              52967386,
+              53325910
+            ]
+          },
+          {
+            "aspect_id": "quality",
+            "label": "کیفیت ساخت (کلی)",
+            "count": 20,
+            "denominator": 199,
+            "evidence_ids": [
+              53665400,
+              52850161
+            ]
+          },
+          {
+            "aspect_id": "weight",
+            "label": "وزن و سبکی",
+            "count": 18,
+            "denominator": 199,
+            "evidence_ids": [
+              53228585,
+              54548743
+            ]
+          },
+          {
+            "aspect_id": "size",
+            "label": "اندازه و تناسب",
+            "count": 14,
+            "denominator": 199,
+            "evidence_ids": [
+              53422055,
+              53606779
+            ]
+          },
+          {
+            "aspect_id": "material",
+            "label": "جنس و مواد",
+            "count": 10,
+            "denominator": 199,
+            "evidence_ids": [
+              54192367,
+              54654027
+            ]
+          },
+          {
+            "aspect_id": "softness",
+            "label": "نرمی و انعطاف‌پذیری",
+            "count": 7,
+            "denominator": 199,
+            "evidence_ids": [
+              52438411,
+              53069742
+            ]
+          },
+          {
+            "aspect_id": "match",
+            "label": "مطابقت با توضیحات و تصویر",
+            "count": 4,
+            "denominator": 199,
+            "evidence_ids": [
+              52538575,
+              52266737
+            ]
+          },
+          {
+            "aspect_id": "packaging",
+            "label": "بسته‌بندی",
+            "count": 3,
+            "denominator": 199,
+            "evidence_ids": [
+              54014397,
+              52450697
+            ]
+          },
+          {
+            "aspect_id": "color",
+            "label": "رنگ و تنوع",
+            "count": 2,
+            "denominator": 199,
+            "evidence_ids": [
+              54268631,
+              52699699
+            ]
+          },
+          {
+            "aspect_id": "performance",
+            "label": "کارایی و عملکرد",
+            "count": 2,
+            "denominator": 199,
+            "evidence_ids": [
+              52234238,
+              52346358
+            ]
+          },
+          {
+            "aspect_id": "stitching",
+            "label": "دوخت و درزها",
+            "count": 2,
+            "denominator": 199,
+            "evidence_ids": [
+              54234958,
+              52966116
+            ]
+          },
+          {
+            "aspect_id": "breathability",
+            "label": "تهویه و تعریق پا",
+            "count": 1,
+            "denominator": 199,
+            "evidence_ids": [
+              54291898
+            ]
+          },
+          {
+            "aspect_id": "cushion",
+            "label": "ضربه‌گیری و پشتیبانی پا",
+            "count": 1,
+            "denominator": 199,
+            "evidence_ids": [
+              52722229
+            ]
+          },
+          {
+            "aspect_id": "durability",
+            "label": "دوام و ماندگاری",
+            "count": 1,
+            "denominator": 199,
+            "evidence_ids": [
+              52338939
+            ]
+          },
+          {
+            "aspect_id": "glue",
+            "label": "چسب‌کاری و اتصال",
+            "count": 1,
+            "denominator": 199,
+            "evidence_ids": [
+              54636350
+            ]
+          },
+          {
+            "aspect_id": "insole",
+            "label": "کفی و داخل کفش",
+            "count": 1,
+            "denominator": 199,
+            "evidence_ids": [
+              52722229
+            ]
+          },
+          {
+            "aspect_id": "laces",
+            "label": "بند و زبانه",
+            "count": 1,
+            "denominator": 199,
+            "evidence_ids": [
+              54636350
+            ]
+          }
+        ],
+        "negative_aspects": [
+          {
+            "aspect_id": "cleaning",
+            "label": "نظافت و تمیزشوندگی",
+            "count": 9,
+            "denominator": 199,
+            "evidence_ids": [
+              52452204,
+              52527315
+            ]
+          },
+          {
+            "aspect_id": "material",
+            "label": "جنس و مواد",
+            "count": 8,
+            "denominator": 199,
+            "evidence_ids": [
+              53060467,
+              53382458
+            ]
+          },
+          {
+            "aspect_id": "quality",
+            "label": "کیفیت ساخت (کلی)",
+            "count": 5,
+            "denominator": 199,
+            "evidence_ids": [
+              52627905,
+              53780363
+            ]
+          },
+          {
+            "aspect_id": "appearance",
+            "label": "زیبایی و طراحی",
+            "count": 4,
+            "denominator": 199,
+            "evidence_ids": [
+              54291898,
+              52846714
+            ]
+          },
+          {
+            "aspect_id": "glue",
+            "label": "چسب‌کاری و اتصال",
+            "count": 4,
+            "denominator": 199,
+            "evidence_ids": [
+              52975842,
+              53995742
+            ]
+          },
+          {
+            "aspect_id": "outsole",
+            "label": "زیره و لژ کفش",
+            "count": 4,
+            "denominator": 199,
+            "evidence_ids": [
+              53325910,
+              53780363
+            ]
+          },
+          {
+            "aspect_id": "color",
+            "label": "رنگ و تنوع",
+            "count": 3,
+            "denominator": 199,
+            "evidence_ids": [
+              52171207,
+              53246628
+            ]
+          },
+          {
+            "aspect_id": "color_stability",
+            "label": "ثبات رنگ و تغییر رنگ",
+            "count": 3,
+            "denominator": 199,
+            "evidence_ids": [
+              54652494,
+              53224446
+            ]
+          },
+          {
+            "aspect_id": "insole",
+            "label": "کفی و داخل کفش",
+            "count": 3,
+            "denominator": 199,
+            "evidence_ids": [
+              52431927,
+              54652020
+            ]
+          },
+          {
+            "aspect_id": "softness",
+            "label": "نرمی و انعطاف‌پذیری",
+            "count": 3,
+            "denominator": 199,
+            "evidence_ids": [
+              52438411,
+              54144112
+            ]
+          },
+          {
+            "aspect_id": "stitching",
+            "label": "دوخت و درزها",
+            "count": 3,
+            "denominator": 199,
+            "evidence_ids": [
+              54291898,
+              53088732
+            ]
+          },
+          {
+            "aspect_id": "durability",
+            "label": "دوام و ماندگاری",
+            "count": 2,
+            "denominator": 199,
+            "evidence_ids": [
+              53382458,
+              52468999
+            ]
+          },
+          {
+            "aspect_id": "laces",
+            "label": "بند و زبانه",
+            "count": 2,
+            "denominator": 199,
+            "evidence_ids": [
+              53106840,
+              52699699
+            ]
+          },
+          {
+            "aspect_id": "size",
+            "label": "اندازه و تناسب",
+            "count": 2,
+            "denominator": 199,
+            "evidence_ids": [
+              53088732,
+              53018775
+            ]
+          },
+          {
+            "aspect_id": "breathability",
+            "label": "تهویه و تعریق پا",
+            "count": 1,
+            "denominator": 199,
+            "evidence_ids": [
+              53208222
+            ]
+          },
+          {
+            "aspect_id": "comfort",
+            "label": "راحتی استفاده",
+            "count": 1,
+            "denominator": 199,
+            "evidence_ids": [
+              54291898
+            ]
+          },
+          {
+            "aspect_id": "match",
+            "label": "مطابقت با توضیحات و تصویر",
+            "count": 1,
+            "denominator": 199,
+            "evidence_ids": [
+              54652020
+            ]
+          },
+          {
+            "aspect_id": "performance",
+            "label": "کارایی و عملکرد",
+            "count": 1,
+            "denominator": 199,
+            "evidence_ids": [
+              53721920
+            ]
+          },
+          {
+            "aspect_id": "scent",
+            "label": "بو و رایحه",
+            "count": 1,
+            "denominator": 199,
+            "evidence_ids": [
+              54076468
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "query": "زیره کفش چطوره؟",
+      "legacy": {
+        "summary": "در دادهٔ واقعیِ در دسترس برای این محصول، 199 نظر ثبت شده است.\n3 نظر دارای متن مرتبط پیدا شد. چند تجربهٔ واقعی کاربران:\n• «ی کفش با کیفیت معمولی بعد مدت خیلی کمی زیره کفش کاملا رنگش عوض میشه و کم کم حالت کهنه میگیره» (نظر 54652494)\n• «زیره کفش ضعیفه» (نظر 52397561)\n• «کفش شیک و قشنگ و راحتیه ولی چسبش کنده میشه زیره از پارچه جدا میشه» (نظر 52975842)\nتجربه‌ها یکسان نیستند؛ نمونه‌های مثبت و منفی یا نظرهای ترکیبی را جداگانه بررسی کنید.",
+        "text_reviews": 199,
+        "review_count": 199,
+        "main_witnesses": 3,
+        "latency_ms": 40.978,
+        "api_attempts": 0
+      },
+      "absa": {
+        "summary": "در 199 نظر متنیِ موجود، دربارهٔ زیره و لژ کفش: 0 نظر دارای نشانهٔ مثبت و 4 نظر دارای نشانهٔ منفی شناسایی شد؛ اشاره‌های منفی بیشتر از مثبت هستند.",
+        "text_reviews": 199,
+        "review_count": 199,
+        "main_witnesses": 4,
+        "latency_ms": 93.801,
+        "api_attempts": 0,
+        "positive_aspects": [],
+        "negative_aspects": [
+          {
+            "aspect_id": "outsole",
+            "label": "زیره و لژ کفش",
+            "count": 4,
+            "denominator": 199,
+            "evidence_ids": [
+              53325910,
+              53780363
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "live_api_calls": 0,
+  "limitations": "No trained ABSA model or representative independent semantic gold set; exact spans validate provenance, not interpretation."
+}

@@ -1,0 +1,158 @@
+{
+  "schema": "target-transformer-numpy-v2",
+  "labels": [
+    "positive",
+    "negative",
+    "mixed",
+    "unknown",
+    "other",
+    "absent"
+  ],
+  "weights_sha256": "24190632b8fe80f3153cd229782c17b3c5f0fc51f29e2b28efa7efde78c44f8b",
+  "model_kind": "trained_from_scratch_aspect_conditioned_transformer",
+  "architecture": {
+    "layers": 2,
+    "heads": 4,
+    "width": 48,
+    "length": 56,
+    "vocab": 8192,
+    "parameter_count": 434118
+  },
+  "seed": 2701,
+  "temperature": 0.65,
+  "automatic_threshold": 0.9,
+  "train_count": 24537,
+  "train_generated": 22000,
+  "train_weak_real": 2537,
+  "weak_product_count": 1166,
+  "excluded_evaluation_product_ids": [
+    142958,
+    763293,
+    1696173,
+    2328532,
+    2493420,
+    2896502,
+    3056743,
+    4012333,
+    5303761,
+    7745602
+  ],
+  "train_labels": {
+    "positive": 4873,
+    "negative": 4153,
+    "mixed": 3667,
+    "unknown": 3667,
+    "other": 3666,
+    "absent": 4511
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.46016,
+      "validation_loss": 0.02674,
+      "validation_accuracy": 0.99485
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.08954,
+      "validation_loss": 0.03614,
+      "validation_accuracy": 0.98771
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.06015,
+      "validation_loss": 0.00385,
+      "validation_accuracy": 0.9996
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.0436,
+      "validation_loss": 0.0019,
+      "validation_accuracy": 0.9996
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.03186,
+      "validation_loss": 0.00439,
+      "validation_accuracy": 0.99881
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.01948,
+      "validation_loss": 0.0033,
+      "validation_accuracy": 0.99921
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.01479,
+      "validation_loss": 0.00234,
+      "validation_accuracy": 0.9996
+    }
+  ],
+  "validation_generated": {
+    "count": 2523,
+    "accuracy": 0.9996036291122437,
+    "coverage_above_threshold": 0.9988109469413757,
+    "accuracy_above_threshold": 1.0,
+    "per_class": {
+      "positive": {
+        "count": 429,
+        "recall": 0.997668981552124
+      },
+      "negative": {
+        "count": 430,
+        "recall": 1.0
+      },
+      "mixed": {
+        "count": 428,
+        "recall": 1.0
+      },
+      "unknown": {
+        "count": 373,
+        "recall": 1.0
+      },
+      "other": {
+        "count": 431,
+        "recall": 1.0
+      },
+      "absent": {
+        "count": 432,
+        "recall": 1.0
+      }
+    }
+  },
+  "test_generated": {
+    "count": 2517,
+    "accuracy": 0.9996026754379272,
+    "coverage_above_threshold": 0.9980134963989258,
+    "accuracy_above_threshold": 0.9996019005775452,
+    "per_class": {
+      "positive": {
+        "count": 424,
+        "recall": 0.9976415038108826
+      },
+      "negative": {
+        "count": 430,
+        "recall": 1.0
+      },
+      "mixed": {
+        "count": 426,
+        "recall": 1.0
+      },
+      "unknown": {
+        "count": 373,
+        "recall": 1.0
+      },
+      "other": {
+        "count": 432,
+        "recall": 1.0
+      },
+      "absent": {
+        "count": 432,
+        "recall": 1.0
+      }
+    }
+  },
+  "numpy_max_abs_logit_difference": 1.141613787503104e-06,
+  "limitations": "Generated test templates; real training labels are weak not human gold. No pretrained model. Confidence not calibrated on representative Persian real data."
+}

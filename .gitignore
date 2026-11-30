@@ -28,9 +28,7 @@ btq/
 .env
 .env.*
 !.env.example
-*.pyc
-.pytest_cache/
-bonus_state/
+
 
 # Local copies and generated artifacts
 /day1/
@@ -71,19 +69,28 @@ bonus_state/
 # Local-only paired answers and review excerpts
 /reports/bonus/qa_graph_live_local.json
 
-storage/
-data/raw/
-data/analytics_100000/
-processed_repo_based/
-*.duckdb
+# Local runtime, archives and private configuration (not source)
+*.sqlite3
+*.sqlite3-*
+*.sqlite-*
+*.db
+*.db-*
+*.log
 *.zip
-bonus_artifacts/retrieval/
-/Forouhar_100K_Final_Professional/
-*.zip
-.env
-.env.*
-!.env.example
-/storage/
-/data/analytics_100000/
-/bonus_artifacts/retrieval/
-/bonus_state/
+*.rar
+*.7z
+*.tar.gz
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+/processed_repo_based/
+/.streamlit/secrets.toml
+check_api.py
+
+# Review-level data and private assessment exports
+**/qa_evidence.csv
+**/human_reviews.csv
+**/human_review_template.csv
+**/ml_replay.csv
+**/test_predictions.csv

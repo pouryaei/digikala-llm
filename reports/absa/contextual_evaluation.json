@@ -1,0 +1,3033 @@
+{
+  "model": {
+    "schema": "target-transformer-numpy-v2",
+    "labels": [
+      "positive",
+      "negative",
+      "mixed",
+      "unknown",
+      "other",
+      "absent"
+    ],
+    "weights_sha256": "24190632b8fe80f3153cd229782c17b3c5f0fc51f29e2b28efa7efde78c44f8b",
+    "model_kind": "trained_from_scratch_aspect_conditioned_transformer",
+    "architecture": {
+      "layers": 2,
+      "heads": 4,
+      "width": 48,
+      "length": 56,
+      "vocab": 8192,
+      "parameter_count": 434118
+    },
+    "seed": 2701,
+    "temperature": 0.65,
+    "automatic_threshold": 0.9,
+    "train_count": 24537,
+    "train_generated": 22000,
+    "train_weak_real": 2537,
+    "weak_product_count": 1166,
+    "excluded_evaluation_product_ids": [
+      142958,
+      763293,
+      1696173,
+      2328532,
+      2493420,
+      2896502,
+      3056743,
+      4012333,
+      5303761,
+      7745602
+    ],
+    "train_labels": {
+      "positive": 4873,
+      "negative": 4153,
+      "mixed": 3667,
+      "unknown": 3667,
+      "other": 3666,
+      "absent": 4511
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.46016,
+        "validation_loss": 0.02674,
+        "validation_accuracy": 0.99485
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.08954,
+        "validation_loss": 0.03614,
+        "validation_accuracy": 0.98771
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.06015,
+        "validation_loss": 0.00385,
+        "validation_accuracy": 0.9996
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.0436,
+        "validation_loss": 0.0019,
+        "validation_accuracy": 0.9996
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.03186,
+        "validation_loss": 0.00439,
+        "validation_accuracy": 0.99881
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.01948,
+        "validation_loss": 0.0033,
+        "validation_accuracy": 0.99921
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.01479,
+        "validation_loss": 0.00234,
+        "validation_accuracy": 0.9996
+      }
+    ],
+    "validation_generated": {
+      "count": 2523,
+      "accuracy": 0.9996036291122437,
+      "coverage_above_threshold": 0.9988109469413757,
+      "accuracy_above_threshold": 1.0,
+      "per_class": {
+        "positive": {
+          "count": 429,
+          "recall": 0.997668981552124
+        },
+        "negative": {
+          "count": 430,
+          "recall": 1.0
+        },
+        "mixed": {
+          "count": 428,
+          "recall": 1.0
+        },
+        "unknown": {
+          "count": 373,
+          "recall": 1.0
+        },
+        "other": {
+          "count": 431,
+          "recall": 1.0
+        },
+        "absent": {
+          "count": 432,
+          "recall": 1.0
+        }
+      }
+    },
+    "test_generated": {
+      "count": 2517,
+      "accuracy": 0.9996026754379272,
+      "coverage_above_threshold": 0.9980134963989258,
+      "accuracy_above_threshold": 0.9996019005775452,
+      "per_class": {
+        "positive": {
+          "count": 424,
+          "recall": 0.9976415038108826
+        },
+        "negative": {
+          "count": 430,
+          "recall": 1.0
+        },
+        "mixed": {
+          "count": 426,
+          "recall": 1.0
+        },
+        "unknown": {
+          "count": 373,
+          "recall": 1.0
+        },
+        "other": {
+          "count": 432,
+          "recall": 1.0
+        },
+        "absent": {
+          "count": 432,
+          "recall": 1.0
+        }
+      }
+    },
+    "numpy_max_abs_logit_difference": 1.141613787503104e-06,
+    "limitations": "Generated test templates; real training labels are weak not human gold. No pretrained model. Confidence not calibrated on representative Persian real data."
+  },
+  "existing_dev": {
+    "previous": {
+      "tp": 59,
+      "fp": 2,
+      "fn": 3,
+      "cases": 56,
+      "exact": 52,
+      "precision": 0.9672,
+      "recall": 0.9516,
+      "f1": 0.9593
+    },
+    "contextual": {
+      "tp": 59,
+      "fp": 2,
+      "fn": 3,
+      "cases": 56,
+      "exact": 52,
+      "precision": 0.9672,
+      "recall": 0.9516,
+      "f1": 0.9593
+    },
+    "methods": {
+      "transformer_confirmed": 50,
+      "lexical_context_fallback": 13,
+      "no_clear_aspect_polarity": 10,
+      "speculative_or_uncertain": 1,
+      "structured_field_hint": 1
+    },
+    "cases": [
+      {
+        "id": "ABSA-001",
+        "expected": [
+          [
+            "glue",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "glue",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "glue",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-002",
+        "expected": [
+          [
+            "outsole",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "outsole",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "outsole",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-003",
+        "expected": [
+          [
+            "stitching",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "stitching",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "stitching",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-004",
+        "expected": [
+          [
+            "size",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "size",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "size",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-005",
+        "expected": [
+          [
+            "cleaning",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "cleaning",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "cleaning",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-006",
+        "expected": [
+          [
+            "cleaning",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "cleaning",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "cleaning",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-007",
+        "expected": [
+          [
+            "comfort",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "comfort",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "comfort",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-008",
+        "expected": [
+          [
+            "glue",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "glue",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "glue",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-009",
+        "expected": [
+          [
+            "laces",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "laces",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "laces",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-010",
+        "expected": [
+          [
+            "insole",
+            "positive"
+          ],
+          [
+            "softness",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "insole",
+            "positive"
+          ],
+          [
+            "softness",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "insole",
+            "positive"
+          ],
+          [
+            "softness",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-011",
+        "expected": [
+          [
+            "cushion",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "cushion",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "cushion",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-012",
+        "expected": [
+          [
+            "appearance",
+            "positive"
+          ],
+          [
+            "quality",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "appearance",
+            "positive"
+          ],
+          [
+            "quality",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "appearance",
+            "positive"
+          ],
+          [
+            "quality",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-013",
+        "expected": [
+          [
+            "appearance",
+            "negative"
+          ],
+          [
+            "comfort",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "appearance",
+            "negative"
+          ],
+          [
+            "comfort",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "appearance",
+            "negative"
+          ],
+          [
+            "comfort",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-014",
+        "expected": [
+          [
+            "appearance",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "appearance",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "appearance",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-015",
+        "expected": [
+          [
+            "appearance",
+            "negative"
+          ],
+          [
+            "insole",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "appearance",
+            "negative"
+          ],
+          [
+            "insole",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "appearance",
+            "negative"
+          ],
+          [
+            "insole",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-016",
+        "expected": [
+          [
+            "cleaning",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "cleaning",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "cleaning",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-017",
+        "expected": [
+          [
+            "cleaning",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "cleaning",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "cleaning",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-018",
+        "expected": [
+          [
+            "glue",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "glue",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "glue",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-019",
+        "expected": [
+          [
+            "outsole",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "outsole",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "outsole",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-020",
+        "expected": [
+          [
+            "outsole",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "outsole",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "outsole",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-021",
+        "expected": [
+          [
+            "outsole",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "outsole",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "outsole",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-022",
+        "expected": [],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "ABSA-023",
+        "expected": [],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "ABSA-024",
+        "expected": [
+          [
+            "color_stability",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "color_stability",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "color_stability",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-025",
+        "expected": [
+          [
+            "comfort",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "comfort",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "comfort",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-026",
+        "expected": [
+          [
+            "softness",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "softness",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "softness",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-027",
+        "expected": [
+          [
+            "weight",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "weight",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "weight",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-028",
+        "expected": [
+          [
+            "color",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "color",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "color",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-029",
+        "expected": [],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "ABSA-030",
+        "expected": [
+          [
+            "appearance",
+            "positive"
+          ],
+          [
+            "size",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "appearance",
+            "positive"
+          ],
+          [
+            "size",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "appearance",
+            "positive"
+          ],
+          [
+            "size",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-031",
+        "expected": [
+          [
+            "print_design",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "print_design",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "print_design",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-032",
+        "expected": [
+          [
+            "warmth",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "warmth",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "warmth",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-033",
+        "expected": [
+          [
+            "size",
+            "negative"
+          ]
+        ],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "ABSA-034",
+        "expected": [
+          [
+            "scent",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "scent",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "scent",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-035",
+        "expected": [
+          [
+            "print",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "print",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "print",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-036",
+        "expected": [
+          [
+            "translation",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "translation",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "translation",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-037",
+        "expected": [
+          [
+            "content",
+            "positive"
+          ],
+          [
+            "print",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "content",
+            "positive"
+          ],
+          [
+            "print",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "content",
+            "positive"
+          ],
+          [
+            "print",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-038",
+        "expected": [
+          [
+            "content",
+            "positive"
+          ]
+        ],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "ABSA-039",
+        "expected": [
+          [
+            "hydration",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "hydration",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "hydration",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-040",
+        "expected": [
+          [
+            "hydration",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "hydration",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "hydration",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-041",
+        "expected": [
+          [
+            "oil_control",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "oil_control",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "oil_control",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-042",
+        "expected": [
+          [
+            "scent",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "scent",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "scent",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-043",
+        "expected": [
+          [
+            "skin_type",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "skin_type",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "skin_type",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-044",
+        "expected": [
+          [
+            "texture",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "texture",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "texture",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-045",
+        "expected": [
+          [
+            "capacity",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "capacity",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "capacity",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-046",
+        "expected": [
+          [
+            "strap",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "strap",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "strap",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-047",
+        "expected": [
+          [
+            "zipper",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "durability",
+            "positive"
+          ],
+          [
+            "zipper",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "durability",
+            "positive"
+          ],
+          [
+            "zipper",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-048",
+        "expected": [
+          [
+            "stitching",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "stitching",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "stitching",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-049",
+        "expected": [
+          [
+            "capacity",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "zipper",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "zipper",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-050",
+        "expected": [
+          [
+            "color",
+            "positive"
+          ],
+          [
+            "scent",
+            "positive"
+          ],
+          [
+            "taste",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "color",
+            "positive"
+          ],
+          [
+            "scent",
+            "positive"
+          ],
+          [
+            "taste",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "color",
+            "positive"
+          ],
+          [
+            "scent",
+            "positive"
+          ],
+          [
+            "taste",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-051",
+        "expected": [
+          [
+            "scent",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "scent",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "scent",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-052",
+        "expected": [
+          [
+            "quality",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "quality",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "quality",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-053",
+        "expected": [
+          [
+            "food_texture",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "food_texture",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "food_texture",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-054",
+        "expected": [
+          [
+            "comfort",
+            "negative"
+          ],
+          [
+            "sound",
+            "positive"
+          ],
+          [
+            "weight",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "comfort",
+            "negative"
+          ],
+          [
+            "sound",
+            "positive"
+          ],
+          [
+            "weight",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "comfort",
+            "negative"
+          ],
+          [
+            "sound",
+            "positive"
+          ],
+          [
+            "weight",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "ABSA-055",
+        "expected": [],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "ABSA-056",
+        "expected": [
+          [
+            "connection",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "connection",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "connection",
+            "negative"
+          ]
+        ]
+      }
+    ]
+  },
+  "existing_diagnostic": {
+    "previous": {
+      "tp": 30,
+      "fp": 1,
+      "fn": 6,
+      "cases": 28,
+      "exact": 24,
+      "precision": 0.9677,
+      "recall": 0.8333,
+      "f1": 0.8955
+    },
+    "contextual": {
+      "tp": 29,
+      "fp": 1,
+      "fn": 7,
+      "cases": 28,
+      "exact": 23,
+      "precision": 0.9667,
+      "recall": 0.8056,
+      "f1": 0.8788
+    },
+    "methods": {
+      "lexical_context_fallback": 11,
+      "transformer_confirmed": 20,
+      "no_clear_aspect_polarity": 11
+    },
+    "cases": [
+      {
+        "id": "H-01",
+        "expected": [
+          [
+            "appearance",
+            "positive"
+          ],
+          [
+            "translation",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "appearance",
+            "positive"
+          ],
+          [
+            "translation",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "appearance",
+            "positive"
+          ],
+          [
+            "translation",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "H-02",
+        "expected": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "price",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "H-03",
+        "expected": [
+          [
+            "content",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "content",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "content",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "H-04",
+        "expected": [],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "H-05",
+        "expected": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "price",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "H-06",
+        "expected": [
+          [
+            "quality",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "quality",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "quality",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "H-07",
+        "expected": [
+          [
+            "performance",
+            "negative"
+          ],
+          [
+            "performance",
+            "positive"
+          ]
+        ],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "H-08",
+        "expected": [
+          [
+            "quality",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "quality",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "quality",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "H-09",
+        "expected": [
+          [
+            "appearance",
+            "positive"
+          ],
+          [
+            "delivery",
+            "positive"
+          ],
+          [
+            "match",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "appearance",
+            "positive"
+          ],
+          [
+            "match",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "appearance",
+            "positive"
+          ],
+          [
+            "match",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "H-10",
+        "expected": [],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "H-11",
+        "expected": [
+          [
+            "material",
+            "positive"
+          ],
+          [
+            "size",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "material",
+            "positive"
+          ],
+          [
+            "size",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "material",
+            "positive"
+          ],
+          [
+            "size",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "H-12",
+        "expected": [
+          [
+            "material",
+            "negative"
+          ],
+          [
+            "quality",
+            "negative"
+          ],
+          [
+            "stitching",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "material",
+            "negative"
+          ],
+          [
+            "quality",
+            "negative"
+          ],
+          [
+            "stitching",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "material",
+            "negative"
+          ],
+          [
+            "quality",
+            "negative"
+          ],
+          [
+            "stitching",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "H-13",
+        "expected": [
+          [
+            "color",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "color",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "color",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "H-14",
+        "expected": [],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "H-15",
+        "expected": [
+          [
+            "comfort",
+            "positive"
+          ],
+          [
+            "material",
+            "positive"
+          ],
+          [
+            "softness",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "comfort",
+            "positive"
+          ],
+          [
+            "material",
+            "positive"
+          ],
+          [
+            "softness",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "comfort",
+            "positive"
+          ],
+          [
+            "material",
+            "positive"
+          ],
+          [
+            "softness",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "H-16",
+        "expected": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "price",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "H-17",
+        "expected": [
+          [
+            "freshness",
+            "positive"
+          ],
+          [
+            "price",
+            "positive"
+          ],
+          [
+            "quality",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "freshness",
+            "positive"
+          ],
+          [
+            "price",
+            "positive"
+          ],
+          [
+            "quality",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "freshness",
+            "positive"
+          ],
+          [
+            "price",
+            "positive"
+          ],
+          [
+            "quality",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "H-18",
+        "expected": [],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "H-19",
+        "expected": [],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "H-20",
+        "expected": [
+          [
+            "scent",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "scent",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "scent",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "H-21",
+        "expected": [
+          [
+            "food_texture",
+            "negative"
+          ]
+        ],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "H-22",
+        "expected": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "price",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "H-23",
+        "expected": [
+          [
+            "performance",
+            "negative"
+          ],
+          [
+            "performance",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "color",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "color",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "H-24",
+        "expected": [
+          [
+            "authenticity",
+            "negative"
+          ],
+          [
+            "scent",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "authenticity",
+            "negative"
+          ],
+          [
+            "scent",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "authenticity",
+            "negative"
+          ],
+          [
+            "scent",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "H-25",
+        "expected": [
+          [
+            "strap",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "strap",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "strap",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "H-26",
+        "expected": [
+          [
+            "appearance",
+            "positive"
+          ],
+          [
+            "capacity",
+            "negative"
+          ],
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "appearance",
+            "positive"
+          ],
+          [
+            "capacity",
+            "negative"
+          ],
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "appearance",
+            "positive"
+          ],
+          [
+            "capacity",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "H-27",
+        "expected": [],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "H-28",
+        "expected": [],
+        "previous": [],
+        "contextual": []
+      }
+    ]
+  },
+  "old_verification_reused": {
+    "previous": {
+      "tp": 8,
+      "fp": 4,
+      "fn": 19,
+      "cases": 21,
+      "exact": 6,
+      "precision": 0.6667,
+      "recall": 0.2963,
+      "f1": 0.4103
+    },
+    "contextual": {
+      "tp": 10,
+      "fp": 4,
+      "fn": 17,
+      "cases": 21,
+      "exact": 8,
+      "precision": 0.7143,
+      "recall": 0.3704,
+      "f1": 0.4878
+    },
+    "methods": {
+      "transformer_confirmed": 10,
+      "no_clear_aspect_polarity": 8,
+      "transformer_contextual": 1,
+      "lexical_context_fallback": 3,
+      "target_scope_comparison": 1
+    },
+    "cases": [
+      {
+        "id": "V-01",
+        "expected": [
+          [
+            "content",
+            "negative"
+          ]
+        ],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "V-02",
+        "expected": [
+          [
+            "content",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "appearance",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "appearance",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "V-03",
+        "expected": [
+          [
+            "content",
+            "positive"
+          ],
+          [
+            "print",
+            "positive"
+          ],
+          [
+            "translation",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "appearance",
+            "positive"
+          ],
+          [
+            "content",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "appearance",
+            "positive"
+          ],
+          [
+            "content",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "V-04",
+        "expected": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "V-05",
+        "expected": [
+          [
+            "performance",
+            "positive"
+          ],
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "V-06",
+        "expected": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "previous": [],
+        "contextual": [
+          [
+            "price",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "V-07",
+        "expected": [
+          [
+            "appearance",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "appearance",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "appearance",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "V-08",
+        "expected": [
+          [
+            "size",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "size",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "size",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "V-09",
+        "expected": [
+          [
+            "price",
+            "positive"
+          ],
+          [
+            "quality",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "quality",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "quality",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "V-10",
+        "expected": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "price",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "V-11",
+        "expected": [
+          [
+            "performance",
+            "positive"
+          ]
+        ],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "V-12",
+        "expected": [
+          [
+            "material",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "material",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "material",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "V-13",
+        "expected": [
+          [
+            "match",
+            "negative"
+          ],
+          [
+            "size",
+            "negative"
+          ]
+        ],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "V-14",
+        "expected": [
+          [
+            "scent",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "freshness",
+            "positive"
+          ],
+          [
+            "scent",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "freshness",
+            "positive"
+          ],
+          [
+            "scent",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "V-15",
+        "expected": [
+          [
+            "effect",
+            "positive"
+          ],
+          [
+            "oil_control",
+            "positive"
+          ]
+        ],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "V-16",
+        "expected": [],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "V-17",
+        "expected": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "previous": [],
+        "contextual": [
+          [
+            "price",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "V-18",
+        "expected": [
+          [
+            "color",
+            "negative"
+          ],
+          [
+            "scent",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "weight",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "weight",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "V-19",
+        "expected": [
+          [
+            "performance",
+            "positive"
+          ]
+        ],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "V-20",
+        "expected": [],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "V-21",
+        "expected": [
+          [
+            "material",
+            "positive"
+          ],
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "material",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "material",
+            "positive"
+          ]
+        ]
+      }
+    ]
+  },
+  "new_small_verification": {
+    "previous": {
+      "tp": 19,
+      "fp": 3,
+      "fn": 11,
+      "cases": 24,
+      "exact": 13,
+      "precision": 0.8636,
+      "recall": 0.6333,
+      "f1": 0.7308
+    },
+    "contextual": {
+      "tp": 20,
+      "fp": 3,
+      "fn": 10,
+      "cases": 24,
+      "exact": 14,
+      "precision": 0.8696,
+      "recall": 0.6667,
+      "f1": 0.7547
+    },
+    "methods": {
+      "transformer_confirmed": 18,
+      "no_clear_aspect_polarity": 4,
+      "lexical_context_fallback": 3,
+      "transformer_contextual": 1
+    },
+    "cases": [
+      {
+        "id": "CTX-001",
+        "expected": [],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "CTX-002",
+        "expected": [
+          [
+            "content",
+            "positive"
+          ]
+        ],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "CTX-003",
+        "expected": [
+          [
+            "content",
+            "positive"
+          ],
+          [
+            "quality",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "content",
+            "positive"
+          ],
+          [
+            "quality",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "content",
+            "positive"
+          ],
+          [
+            "quality",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "CTX-004",
+        "expected": [
+          [
+            "color",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "color",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "color",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "CTX-005",
+        "expected": [
+          [
+            "color",
+            "positive"
+          ],
+          [
+            "quality",
+            "positive"
+          ],
+          [
+            "texture",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "color",
+            "positive"
+          ],
+          [
+            "quality",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "color",
+            "positive"
+          ],
+          [
+            "quality",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "CTX-006",
+        "expected": [
+          [
+            "color",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "freshness",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "freshness",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "CTX-007",
+        "expected": [],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "CTX-008",
+        "expected": [
+          [
+            "sound",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "quality",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "quality",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "CTX-009",
+        "expected": [
+          [
+            "performance",
+            "positive"
+          ],
+          [
+            "price",
+            "positive"
+          ],
+          [
+            "quality",
+            "positive"
+          ],
+          [
+            "sound",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "price",
+            "positive"
+          ],
+          [
+            "quality",
+            "positive"
+          ],
+          [
+            "sound",
+            "negative"
+          ],
+          [
+            "sound",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "price",
+            "positive"
+          ],
+          [
+            "quality",
+            "positive"
+          ],
+          [
+            "sound",
+            "negative"
+          ],
+          [
+            "sound",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "CTX-010",
+        "expected": [
+          [
+            "material",
+            "positive"
+          ],
+          [
+            "size",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "material",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "material",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "CTX-011",
+        "expected": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "previous": [],
+        "contextual": [
+          [
+            "price",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "CTX-012",
+        "expected": [
+          [
+            "size",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "size",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "size",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "CTX-013",
+        "expected": [
+          [
+            "comfort",
+            "negative"
+          ],
+          [
+            "material",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "material",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "material",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "CTX-014",
+        "expected": [
+          [
+            "cleaning",
+            "negative"
+          ]
+        ],
+        "previous": [
+          [
+            "cleaning",
+            "negative"
+          ]
+        ],
+        "contextual": [
+          [
+            "cleaning",
+            "negative"
+          ]
+        ]
+      },
+      {
+        "id": "CTX-015",
+        "expected": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "price",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "CTX-016",
+        "expected": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "price",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "CTX-017",
+        "expected": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "price",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "CTX-018",
+        "expected": [],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "CTX-019",
+        "expected": [
+          [
+            "performance",
+            "positive"
+          ]
+        ],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "CTX-020",
+        "expected": [
+          [
+            "performance",
+            "positive"
+          ]
+        ],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "CTX-021",
+        "expected": [
+          [
+            "color",
+            "positive"
+          ],
+          [
+            "scent",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "color",
+            "positive"
+          ],
+          [
+            "scent",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "color",
+            "positive"
+          ],
+          [
+            "scent",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "CTX-022",
+        "expected": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "price",
+            "positive"
+          ]
+        ]
+      },
+      {
+        "id": "CTX-023",
+        "expected": [
+          [
+            "match",
+            "positive"
+          ]
+        ],
+        "previous": [],
+        "contextual": []
+      },
+      {
+        "id": "CTX-024",
+        "expected": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "previous": [
+          [
+            "price",
+            "positive"
+          ]
+        ],
+        "contextual": [
+          [
+            "price",
+            "positive"
+          ]
+        ]
+      }
+    ]
+  },
+  "user_reported_example": {
+    "product_id": 763293,
+    "reviews": 172,
+    "checks": {
+      "comparative_reference_not_negative": true,
+      "comparative_reference_not_price": true,
+      "actual_lower_price_positive": true,
+      "previous_brand_fake_not_ascribed": true,
+      "negated_fault_positive": true,
+      "overall_praise_preserved": true
+    },
+    "seconds": 0.556,
+    "contextual": {
+      "local_candidate_count": 220,
+      "transformer_evaluated": 220,
+      "unmapped_clauses": 83,
+      "speculative_or_uncertain": 5,
+      "no_clear_aspect_polarity": 67,
+      "lexical_context_fallback": 41,
+      "excluded_other_target": 5,
+      "transformer_confirmed": 97,
+      "target_scope_comparison": 1,
+      "transformer_implicit_evaluated": 92,
+      "transformer_available": true,
+      "model_kind": "trained_from_scratch_aspect_conditioned_transformer",
+      "model_fingerprint": "24190632b8fe80f3153cd229782c17b3c5f0fc51f29e2b28efa7efde78c44f8b",
+      "threshold": 0.9,
+      "llm_reviewed_units": 0,
+      "llm_counted_mentions": 0,
+      "remote_status": "not_requested",
+      "unresolved_units": 164,
+      "remote_candidates": 2,
+      "overall_comparison_count": 1
+    }
+  },
+  "live_api_calls": 0
+}

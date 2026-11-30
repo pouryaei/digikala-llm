@@ -212,6 +212,22 @@ def _invoke_prediction(function, text, title):
     return _validate_prediction_entry(_entry(returned))
 
 
+
+def _prediction_context(entry, text, title):
+    # This enriches the interactive result only. Do not change the active
+    # classifier, its score calibration, evaluation, or invalid-input path.
+    if not entry["data"].get("valid"):
+        return entry
+    data = {k: v for k, v in entry["data"].items() if k != "review_context"}
+    try:
+        from src.review_context import interpret_review
+        data["review_context"] = interpret_review(text, title)
+    except Exception as exc:
+        # Keep a valid raw prediction even if the optional local analysis
+        # is unavailable. Never log the review text.
+        LOGGER.warning("Review context unavailable (%s)", type(exc).__name__)
+    return {**entry, "data": data}
+
 def predict_recommendation(text: str, title: str | None = None) -> dict:
     """Use the configured local model; otherwise try the team's API."""
     direct_error = None
@@ -220,7 +236,7 @@ def predict_recommendation(text: str, title: str | None = None) -> dict:
             ("ml_service", "ml_service.py"), ("src.ml_service", "src/ml_service.py"),
         ))
         if function is not None:
-            return _invoke_prediction(function, text, title)
+            return _prediction_context(_invoke_prediction(function, text, title), text, title)
     except APIError as error:
         if not error.unavailable:
             raise
@@ -238,7 +254,7 @@ def predict_recommendation(text: str, title: str | None = None) -> dict:
         raise
     if direct_error is not None:
         entry["notice"] = "مدل محلی در دسترس نبود؛ نتیجه از سرویس پیش‌بینی تیم دریافت شد."
-    return entry
+    return _prediction_context(entry, text, title)
 
 
 def _team_request(method, path, payload):
@@ -249,7 +265,13 @@ def _team_request(method, path, payload):
     elif path == "/api/reviews/ask" and method == "POST":
         function = _python_callable("QBC13_REVIEW_FUNCTION", "ask_reviews")
         if function:
-            return _entry(_invoke(function, product_id=payload["product_id"], query=payload["query"]))
+            kwargs={"product_id":payload["product_id"],"query":payload["query"]}
+            for key in ("analysis_mode","allow_llm"):
+                if key in payload:
+                    try:signature(function).bind(**{**kwargs,key:payload[key]})
+                    except (ValueError,TypeError):continue
+                    kwargs[key]=payload[key]
+            return _entry(_invoke(function, **kwargs))
     elif path == "/api/predict" and method == "POST":
         return predict_recommendation(payload["text"], title=payload.get("title"))
     return _request_api(method, path, payload)
@@ -269,6 +291,11 @@ def _local_request(method, path, payload):
 
 def _validate_review_entry(entry, product_id):
     data = entry["data"]
+    if "absa" in data and entry.get("mode")!="local":
+        # Legacy external contract verifies main witnesses only, not a remote
+        # aspect aggregate. Use the standard evidence view for that response.
+        data={k:v for k,v in data.items() if k!="absa"}
+        entry={**entry,"data":data}
     if product_id_value(data.get("product_id")) != product_id:
         raise APIError("پاسخ سرویس به محصول دیگری مربوط بود.", unavailable=True)
     if data.get("answer_mode") == "insufficient_evidence":
